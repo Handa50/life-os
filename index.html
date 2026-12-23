@@ -140,7 +140,13 @@ const COLLECTIONS={
   async function createRecord(type,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records',{method:'POST',body:JSON.stringify({...fields,user:currentUser.id})});await loadAll();}
   async function updateRecord(type,id,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'PATCH',body:JSON.stringify(fields)});await loadAll();}
   async function deleteRecord(type,id){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'DELETE'});await loadAll();}
-  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='grid';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';try{await loadAll();}catch(err){document.getElementById('authOverlay').style.display='grid';document.getElementById('appShell').style.display='none';document.getElementById('authError').textContent='No se pudieron cargar tus datos: '+err.message;}}
+  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='grid';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';try{await loadAll();}catch(err){
+  console.error('ERROR LIFE OS:',err);
+  document.getElementById('authOverlay').style.display='grid';
+  document.getElementById('appShell').style.display='none';
+  document.getElementById('authError').textContent='ERROR: '+String(err);
+  alert('ERROR LIFE OS:\n'+String(err));
+}
   function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titles={home:'Buenos días.',missions:'Tus misiones.',projects:'Tus proyectos.',ideas:'Tu laboratorio de ideas.',ai:'Tu IA personal.'};document.getElementById('pageTitle').textContent=titles[id]||'LIFE OS';}
   document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
   document.getElementById('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
