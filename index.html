@@ -1,72 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFE OS — Tu vida, en un solo lugar</title>
-<style>
-:root{--bg:#090d18;--panel:#111a2b;--panel2:#151f33;--line:#24314a;--muted:#8d9bb5;--text:#edf3ff;--blue:#6c8cff;--cyan:#4de0d0;--purple:#a58bff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#1d2b54 0%,transparent 42%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,Arial}
-.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);padding:26px 17px;background:#0b1120e8}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:1.5px;margin:0 10px 38px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#07101d;font-weight:900;box-shadow:0 0 25px #668cff66}.navlabel{font-size:10px;letter-spacing:1.6px;color:#66748f;margin:24px 12px 10px}.nav button{width:100%;border:0;background:transparent;color:#9eabc2;text-align:left;padding:12px;border-radius:11px;margin:2px 0;cursor:pointer;font-size:14px}.nav button.active,.nav button:hover{background:#1b2944;color:white}.nav button span{display:inline-block;width:25px}.profile{position:absolute;bottom:20px;display:flex;gap:10px;align-items:center;color:#dce5f6;font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#a58bff,#4de0d0);display:grid;place-items:center;color:#101528;font-weight:800}
-main{padding:34px clamp(18px,4vw,55px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}.top h1{font-size:29px;margin:8px 0 4px;letter-spacing:-.7px}.sub{color:var(--muted)}.date{border:1px solid var(--line);background:#111a2b;padding:10px 14px;border-radius:12px;color:#b9c7df;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#141f33,#101827);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 40px #0002}.stat{grid-column:span 3;min-height:125px}.stat .label{font-size:12px;color:var(--muted)}.num{font-size:30px;font-weight:750;margin:12px 0 5px}.trend{font-size:11px;color:var(--cyan)}.wide{grid-column:span 8}.narrow{grid-column:span 4}.half{grid-column:span 6}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.card h2{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}.pill{font-size:10px;color:var(--cyan);background:#163b3b;padding:6px 9px;border-radius:20px}.task{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #253149}.task:last-child{border:0}.task input{accent-color:var(--cyan);width:16px;height:16px}.task.done .taskname{text-decoration:line-through;color:#71809a}.taskname{flex:1}.tag{font-size:10px;padding:5px 8px;border-radius:7px;background:#263451;color:#b6c8ed}.add{display:flex;gap:8px;margin-top:12px}.add input{min-width:0;flex:1;background:#0b1322;border:1px solid var(--line);border-radius:9px;padding:10px;color:white;outline:none}.add button,.primary{border:0;border-radius:9px;background:linear-gradient(110deg,var(--blue),#7d9fff);color:#07101d;font-weight:700;padding:10px 14px;cursor:pointer}.progress{height:7px;background:#26324a;border-radius:9px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:9px}.habitrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #253149}.days{display:flex;gap:5px}.day{width:19px;height:19px;border-radius:6px;background:#26324a}.day.on{background:linear-gradient(135deg,var(--blue),var(--cyan))}.goal{padding:13px 0;border-bottom:1px solid #253149}.goal:last-child{border:0}.goaltop{display:flex;justify-content:space-between;font-size:13px}.goal .progress i{width:42%}.goal:nth-of-type(3) .progress i{width:76%;background:linear-gradient(90deg,#a58bff,#d3a2ff)}.focusbox{text-align:center;padding:8px}.clock{font-size:42px;font-weight:750;letter-spacing:2px;margin:10px}.focusbox button{margin:4px}.secondary{background:#263653;color:#dce7ff;border:1px solid #344565;border-radius:9px;padding:9px 13px;cursor:pointer}.bars{height:105px;display:flex;align-items:end;gap:12px;padding:10px 5px 0}.bar{flex:1;border-radius:7px 7px 2px 2px;background:linear-gradient(0deg,#4de0d0,#718cff);min-height:12px;opacity:.85}.labels{display:flex;justify-content:space-around;color:#7f8da7;font-size:10px;margin-top:8px}.view{display:none}.view.active{display:block}.mobilehead{display:none}
-@media(max-width:850px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:5;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:0 4px 8px;font-size:16px}.logo{width:29px;height:29px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.profile{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.nav button span{width:auto;margin-right:5px}.stat{grid-column:span 6}.wide,.narrow,.half{grid-column:span 12}main{padding:23px 15px}.top h1{font-size:24px}.date{display:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="LIFE OS: tu espacio personal para ideas, misiones y proyectos.">
+  <title>LIFE OS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--bg:#080b14;--panel:#101625;--panel2:#151e30;--line:#253149;--text:#edf3ff;--muted:#91a0b9;--cyan:#62e6ff;--violet:#9b8cff;--green:#73e6b1}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#1d2850 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+    aside{border-right:1px solid var(--line);padding:26px 18px;background:#090e19cc;display:flex;flex-direction:column;gap:30px}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101b;font-weight:900;font-size:19px;box-shadow:0 0 28px #62e6ff38}.brand strong{letter-spacing:2px;font-size:16px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+    .nav-label{font-size:10px;color:#66758f;letter-spacing:1.8px;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:6px}.nav button{background:transparent;border:1px solid transparent;color:#aab7cd;text-align:left;padding:11px 13px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#1b2b42,#151d31);border-color:#2b4661;color:white}.nav .ico{width:20px;text-align:center;color:var(--cyan);font-size:17px}
+    .side-bottom{margin-top:auto;border:1px solid var(--line);background:#101827;border-radius:15px;padding:14px}.side-bottom small{color:var(--muted)}.side-bottom b{display:block;margin:4px 0 8px}.meter{height:5px;border-radius:9px;background:#26344b;overflow:hidden}.meter span{display:block;height:100%;width:18%;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+    main{padding:30px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;gap:14px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:clamp(25px,4vw,36px);margin:5px 0 0;letter-spacing:-1px}.date{color:var(--muted);font-size:13px}.avatar{width:40px;height:40px;border-radius:50%;border:1px solid #39516c;background:linear-gradient(135deg,#203b55,#352d65);display:grid;place-items:center}
+    .hero{border:1px solid #2c4563;border-radius:22px;padding:26px;background:linear-gradient(110deg,#14243aee,#17182eee),radial-gradient(circle at 85% 30%,#5b67c5,transparent 40%);position:relative;overflow:hidden;margin-bottom:22px}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #8cecff30;border-radius:50%;right:5%;top:-110px;box-shadow:0 0 0 28px #8cecff08,0 0 0 58px #8cecff05}.hero h2{font-size:clamp(22px,3vw,30px);margin:8px 0}.hero p{color:#b4c3d9;margin:0 0 17px;max-width:560px}.primary{background:linear-gradient(100deg,var(--cyan),#a6a0ff);border:0;color:#07101a;font-weight:800;padding:11px 17px;border-radius:11px}.primary:hover{filter:brightness(1.08)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat,.card{background:linear-gradient(145deg,#121b2b,#0e1522);border:1px solid var(--line);border-radius:17px;padding:18px}.stat small{color:var(--muted)}.stat strong{font-size:27px;display:block;margin-top:5px}.stat em{font-style:normal;color:var(--green);font-size:11px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px}.section-head h3{margin:0;font-size:17px}.sub{color:var(--muted);font-size:12px}.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card h3{margin:0 0 5px}.task-list{display:grid;gap:9px;margin-top:14px}.task{display:flex;align-items:center;gap:10px;padding:11px;background:#151f30;border:1px solid #26344a;border-radius:12px}.task input{accent-color:var(--cyan);width:17px;height:17px}.task.done span{text-decoration:line-through;color:#71809a}.task span{flex:1}.tag{font-size:10px;color:var(--cyan);border:1px solid #2d5062;padding:3px 7px;border-radius:20px}
+    .idea{padding:12px;background:#151f30;border:1px solid #26344a;border-radius:12px;margin-top:10px;color:#c5d0e2}.empty{color:var(--muted);font-size:13px;padding:12px 0}.view{display:none}.view.active{display:block}.list{display:grid;gap:10px}.item{padding:15px;background:#121b2b;border:1px solid var(--line);border-radius:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item p{margin:4px 0 0;color:var(--muted);font-size:12px}.delete{border:1px solid #593c4c;background:#241722;color:#ff9caf;border-radius:9px;padding:6px 9px}
+    .form{display:flex;gap:9px;margin:15px 0}.form input,.form textarea{min-width:0;flex:1;background:#0b1220;border:1px solid #2a3952;color:var(--text);border-radius:10px;padding:11px;outline:none}.form input:focus,.form textarea:focus{border-color:var(--cyan)}.form button{white-space:nowrap}.form textarea{min-height:90px;resize:vertical}
+    .ai-box{padding:22px;border:1px solid #33466a;border-radius:17px;background:linear-gradient(135deg,#151d35,#111a28)}.ai-box p{color:var(--muted)}.notice{font-size:12px;color:#93a4bd;border-left:2px solid var(--violet);padding-left:12px;margin-top:18px}
+    .auth-overlay{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 70% 0%,#1d2850 0,transparent 45%),#080b14;display:grid;place-items:center;padding:18px}
+    .auth-card{width:min(440px,100%);background:linear-gradient(145deg,#121b2b,#0e1522);border:1px solid #2c4563;border-radius:22px;padding:26px;box-shadow:0 24px 80px #0008}
+    .auth-card h2{margin:8px 0}.auth-card p{color:var(--muted);font-size:13px}.auth-card label{display:block;color:#aab7cd;font-size:12px;margin:13px 0 6px}.auth-card input{width:100%;background:#0b1220;border:1px solid #2a3952;color:var(--text);border-radius:10px;padding:12px;outline:none}.auth-card input:focus{border-color:var(--cyan)}.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1}.auth-switch{background:transparent;border:1px solid #2a3952;color:#c5d0e2;padding:10px 14px;border-radius:10px}.auth-error{color:#ff9caf!important;min-height:20px}.user-tools{display:flex;align-items:center;gap:10px}.logout{background:transparent;border:1px solid var(--line);color:#c5d0e2;border-radius:9px;padding:8px 10px;font-size:12px}
+    .mobile-brand{display:none}
+    @media(max-width:850px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:5;bottom:0;left:0;right:0;height:68px;padding:7px 10px;border-right:0;border-top:1px solid var(--line);background:#090e19f5;display:block}.brand,.nav-label,.side-bottom{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{display:flex;flex-direction:column;gap:1px;padding:5px 7px;font-size:10px;flex:1;text-align:center}.nav .ico{font-size:17px}main{padding:22px 16px 95px}.content-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.top{margin-bottom:22px}.date{display:none}}
+    @media(max-width:430px){.stats{grid-template-columns:repeat(3,1fr)}.stat small{font-size:10px}.hero{padding:20px}.form{flex-wrap:wrap}.form input{flex-basis:100%}}
+  </style>
 </head>
 <body>
-<div class="app">
-<aside class="side">
-  <div class="brand"><div class="logo">L</div> LIFE<span style="color:#6c8cff">OS</span></div>
-  <div class="navlabel">ESPACIO PERSONAL</div>
-  <nav class="nav">
-    <button class="active" data-view="home"><span>⌂</span>Inicio</button>
-    <button data-view="tasks"><span>✓</span>Tareas</button>
-    <button data-view="goals"><span>◎</span>Objetivos</button>
-    <button data-view="habits"><span>▦</span>Hábitos</button>
-    <button data-view="focus"><span>◷</span>Concentración</button>
-  </nav>
-  <div class="navlabel">SISTEMA</div>
-  <nav class="nav">
-    <button data-view="stats"><span>⌁</span>Estadísticas</button>
-    <button data-view="settings"><span>⚙</span>Ajustes</button>
-  </nav>
-  <div class="profile"><div class="avatar">H</div><div><b>Mi espacio</b><div class="muted">Plan personal</div></div></div>
-</aside>
-<main>
-<section class="view active" id="home">
-  <div class="top"><div><div class="eyebrow">LUNES · NUEVO COMIENZO</div><h1>Tu centro de control.</h1><div class="sub">Todo lo importante, en un solo lugar.</div></div><div class="date">◷ &nbsp; Vista general · Hoy</div></div>
-  <div class="grid">
-    <div class="card stat"><div class="label">TAREAS COMPLETADAS</div><div class="num" id="doneCount">3 / 5</div><div class="trend">↗ Vas avanzando</div></div>
-    <div class="card stat"><div class="label">RACHA DE HÁBITOS</div><div class="num">🔥 4 días</div><div class="trend">Pequeños pasos, gran cambio</div></div>
-    <div class="card stat"><div class="label">OBJETIVOS ACTIVOS</div><div class="num">03</div><div class="trend">En marcha</div></div>
-    <div class="card stat"><div class="label">TIEMPO DE FOCO</div><div class="num">1h 25m</div><div class="trend">Esta semana</div></div>
-    <div class="card wide"><div class="cardhead"><h2>⚡ Tu día</h2><span class="pill">EN PROGRESO</span></div><div id="taskList">
-      <label class="task done"><input type="checkbox" checked><span class="taskname">Organizar la semana</span><span class="tag">Personal</span></label>
-      <label class="task done"><input type="checkbox" checked><span class="taskname">Leer 20 minutos</span><span class="tag">Aprender</span></label>
-      <label class="task done"><input type="checkbox" checked><span class="taskname">Ordenar el escritorio</span><span class="tag">Personal</span></label>
-      <label class="task"><input type="checkbox"><span class="taskname">Practicar un idioma</span><span class="tag">Aprender</span></label>
-      <label class="task"><input type="checkbox"><span class="taskname">Preparar el plan de mañana</span><span class="tag">Plan</span></label>
-    </div><div class="add"><input id="newTask" placeholder="Añadir una tarea..."><button onclick="addTask()">+ Añadir</button></div></div>
-    <div class="card narrow"><div class="cardhead"><h2>◷ Próximo evento</h2><span class="muted">HOY</span></div><div style="font-size:23px;font-weight:700;margin:18px 0 5px">18:00</div><div>Tiempo para aprender</div><p class="muted">Un rato para descubrir algo nuevo.</p><div class="pill" style="display:inline-block">PERSONAL</div></div>
-    <div class="card half"><div class="cardhead"><h2>◎ Objetivos</h2><span class="muted">Ver todos →</span></div><div class="goal"><div class="goaltop"><b>Aprender algo nuevo</b><span>42%</span></div><div class="progress"><i></i></div></div><div class="goal"><div class="goaltop"><b>Crear mi proyecto</b><span>76%</span></div><div class="progress"><i style="width:76%"></i></div></div></div>
-    <div class="card half"><div class="cardhead"><h2>▦ Hábitos de la semana</h2><span class="muted">4 / 7 días</span></div><div class="habitrow"><span>📖 Leer</span><div class="days"><i class="day on"></i><i class="day on"></i><i class="day on"></i><i class="day on"></i><i class="day"></i><i class="day"></i><i class="day"></i></div></div><div class="habitrow"><span>🧠 Aprender</span><div class="days"><i class="day on"></i><i class="day on"></i><i class="day"></i><i class="day on"></i><i class="day"></i><i class="day"></i><i class="day"></i></div></div><div class="habitrow"><span>🗂️ Organizar</span><div class="days"><i class="day on"></i><i class="day"></i><i class="day on"></i><i class="day on"></i><i class="day"></i><i class="day"></i><i class="day"></i></div></div></div>
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card">
+    <div class="brand" style="padding:0"><div class="logo">L</div><div><strong>LIFE OS</strong><small>PERSONAL SYSTEM</small></div></div>
+    <div class="eyebrow" style="margin-top:24px">TU ESPACIO PERSONAL</div>
+    <h2 id="authTitle">Entra en LIFE OS</h2>
+    <p id="authSubtitle">Accede con tu nombre de usuario y contraseña.</p>
+    <form id="authForm">
+      <label for="authUsername">Nombre de usuario</label><input id="authUsername" autocomplete="username" minlength="3" required>
+      <label for="authPassword">Contraseña</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required>
+      <div id="confirmWrap" style="display:none"><label for="authConfirm">Repite la contraseña</label><input id="authConfirm" type="password" autocomplete="new-password" minlength="8"></div>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <div class="auth-actions"><button class="primary" id="authSubmit">Iniciar sesión</button><button class="auth-switch" type="button" id="authToggle">Crear cuenta</button></div>
+    </form>
+    <p class="notice">Tu cuenta usa nombre de usuario y contraseña. No compartas tu contraseña.</p>
   </div>
-</section>
-<section class="view" id="tasks"><div class="top"><div><div class="eyebrow">ORGANIZACIÓN</div><h1>Tus tareas.</h1><div class="sub">Saca las ideas de tu cabeza y ponlas en marcha.</div></div></div><div class="card"><h2>Lista de tareas</h2><p class="muted">Marca lo que hayas terminado o añade nuevas tareas desde aquí.</p><div id="taskList2"></div><div class="add"><input id="newTask2" placeholder="¿Qué tienes que hacer?"><button onclick="addTask(true)">+ Añadir</button></div></div></section>
-<section class="view" id="goals"><div class="top"><div><div class="eyebrow">DIRECCIÓN</div><h1>Objetivos.</h1><div class="sub">Tus ideas grandes, divididas en pasos pequeños.</div></div></div><div class="card"><h2>Objetivos activos</h2><div class="goal"><div class="goaltop"><b>Aprender algo nuevo</b><span>42%</span></div><div class="progress"><i></i></div></div><div class="goal"><div class="goaltop"><b>Crear mi proyecto</b><span>76%</span></div><div class="progress"><i style="width:76%"></i></div></div><div class="goal"><div class="goaltop"><b>Mejorar mi organización</b><span>25%</span></div><div class="progress"><i style="width:25%"></i></div></div></div></section>
-<section class="view" id="habits"><div class="top"><div><div class="eyebrow">CONSTANCIA</div><h1>Hábitos.</h1><div class="sub">Un poco cada día cuenta.</div></div></div><div class="card"><h2>Tu semana</h2><div class="habitrow"><span>📖 Leer</span><div class="days"><i class="day on"></i><i class="day on"></i><i class="day on"></i><i class="day on"></i><i class="day"></i><i class="day"></i><i class="day"></i></div></div><div class="habitrow"><span>🧠 Aprender</span><div class="days"><i class="day on"></i><i class="day on"></i><i class="day"></i><i class="day on"></i><i class="day"></i><i class="day"></i><i class="day"></i></div></div><div class="habitrow"><span>🗂️ Organizar</span><div class="days"><i class="day on"></i><i class="day"></i><i class="day on"></i><i class="day on"></i><i class="day"></i><i class="day"></i><i class="day"></i></div></div></div></section>
-<section class="view" id="focus"><div class="top"><div><div class="eyebrow">MODO CONCENTRACIÓN</div><h1>Una cosa cada vez.</h1><div class="sub">Dedica un rato a lo que importa.</div></div></div><div class="card focusbox"><div class="eyebrow">SESIÓN DE FOCO</div><div class="clock" id="clock">25:00</div><div class="muted">Minutos para concentrarte</div><div style="margin-top:20px"><button class="primary" id="timerBtn" onclick="toggleTimer()">▶ Empezar</button><button class="secondary" onclick="resetTimer()">↺ Reiniciar</button></div></div></section>
-<section class="view" id="stats"><div class="top"><div><div class="eyebrow">TU EVOLUCIÓN</div><h1>Estadísticas.</h1><div class="sub">Mira tus avances de un vistazo.</div></div></div><div class="card"><h2>Actividad semanal</h2><div class="bars"><i class="bar" style="height:40%"></i><i class="bar" style="height:65%"></i><i class="bar" style="height:48%"></i><i class="bar" style="height:83%"></i><i class="bar" style="height:58%"></i><i class="bar" style="height:92%"></i><i class="bar" style="height:70%"></i></div><div class="labels"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div></div></section>
-<section class="view" id="settings"><div class="top"><div><div class="eyebrow">PERSONALIZACIÓN</div><h1>Ajustes.</h1><div class="sub">LIFE OS, a tu manera.</div></div></div><div class="card"><h2>Tu espacio</h2><p class="muted">Esta es una demostración visual. Los datos son de ejemplo y se guardan solo mientras esta página está abierta.</p><p>Versión de concepto · 0.1</p></div></section>
-</main></div>
+</div>
+<div class="app" id="appShell" style="display:none">
+  <aside>
+    <div class="brand"><div class="logo">L</div><div><strong>LIFE OS</strong><small>PERSONAL SYSTEM</small></div></div>
+    <div><div class="nav-label">ESPACIO PERSONAL</div><nav class="nav" id="nav">
+      <button class="active" data-view="home"><span class="ico">⌂</span>Inicio</button>
+      <button data-view="missions"><span class="ico">◎</span>Misiones</button>
+      <button data-view="projects"><span class="ico">▣</span>Proyectos</button>
+      <button data-view="ideas"><span class="ico">✧</span>Ideas</button>
+      <button data-view="ai"><span class="ico">◈</span>IA personal</button>
+    </nav></div>
+    <div class="side-bottom"><small>Tu progreso</small><b id="sideProgress">Sistema en marcha</b><div class="meter"><span></span></div></div>
+  </aside>
+  <main>
+    <header class="top"><div><div class="eyebrow">TU CENTRO DE CONTROL</div><h1 id="pageTitle">Buenos días.</h1><div class="date" id="today"></div></div><div class="user-tools"><span class="sub" id="signedUser"></span><button class="logout" id="logoutBtn">Cerrar sesión</button><div class="avatar">L</div></div></header>
+    <section class="view active" id="home">
+      <div class="hero"><div class="eyebrow">LIFE OS / VERSIÓN 0.1</div><h2>Tu vida. Tus ideas. Tu siguiente nivel.</h2><p>Un espacio para transformar lo que tienes en mente en cosas que realmente haces.</p><button class="primary" onclick="showView('missions')">Ver mis misiones →</button></div>
+      <div class="stats">
+        <div class="stat"><small>Misiones activas</small><strong id="activeCount">0</strong><em>En marcha</em></div>
+        <div class="stat"><small>Proyectos</small><strong id="projectCount">0</strong><em>En construcción</em></div>
+        <div class="stat"><small>Ideas guardadas</small><strong id="ideaCount">0</strong><em>Tu próximo gran plan</em></div>
+      </div>
+      <div class="content-grid">
+        <div class="card"><div class="section-head" style="margin-top:0"><h3>Misiones de hoy</h3><span class="sub">TU ENFOQUE</span></div><div id="homeTasks" class="task-list"><div class="empty">Todavía no tienes misiones. Crea la primera.</div></div></div>
+        <div class="card"><div class="section-head" style="margin-top:0"><h3>Centro de ideas</h3><span class="sub">CAPTURA RÁPIDA</span></div><div class="sub">No dejes que se te escape una buena idea.</div><form class="form" id="quickIdea"><input id="quickIdeaInput" placeholder="Tengo una idea..." required><button class="primary">Guardar</button></form><div class="notice">Tus datos se guardan en este dispositivo. La sincronización entre dispositivos llegará en una siguiente fase.</div></div>
+      </div>
+    </section>
+    <section class="view" id="missions"><div class="eyebrow">OBJETIVOS Y ACCIÓN</div><h2>Misiones</h2><p class="sub">Convierte tus objetivos en pequeños pasos.</p><form class="form" id="missionForm"><input id="missionInput" placeholder="Ej. Leer 15 minutos" required><button class="primary">+ Añadir misión</button></form><div class="list" id="missionList"></div></section>
+    <section class="view" id="projects"><div class="eyebrow">CONSTRUYE ALGO</div><h2>Proyectos</h2><p class="sub">Tus ideas en proceso, en un solo lugar.</p><form class="form" id="projectForm"><input id="projectInput" placeholder="Nombre del proyecto" required><button class="primary">+ Crear proyecto</button></form><div class="list" id="projectList"></div></section>
+    <section class="view" id="ideas"><div class="eyebrow">CAPTURA E INSPIRACIÓN</div><h2>Ideas</h2><p class="sub">Un sitio seguro para tus ocurrencias.</p><form class="form" id="ideaForm"><input id="ideaInput" placeholder="Escribe una idea..." required><button class="primary">+ Guardar idea</button></form><div class="list" id="ideaList"></div></section>
+    <section class="view" id="ai"><div class="eyebrow">INTELIGENCIA PERSONAL</div><h2>IA personal</h2><div class="ai-box"><div class="logo">◈</div><h3>Tu copiloto está en preparación.</h3><p>Esta primera versión deja preparada la sección. En la siguiente fase conectaremos una IA real para ayudarte con tus misiones, ideas y proyectos.</p><div class="notice">No vamos a fingir que hay una IA conectada cuando todavía no la hemos integrado. Primero construiremos una base sólida.</div></div></section>
+  </main>
+</div>
 <script>
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(b.dataset.view).classList.add('active');if(b.dataset.view==='tasks')renderTasks();}));
-function addTask(second=false){let input=document.getElementById(second?'newTask2':'newTask');let value=input.value.trim();if(!value)return;let lists=[document.getElementById('taskList'),document.getElementById('taskList2')];lists.forEach(list=>{if(!list)return;let l=document.createElement('label');l.className='task';l.innerHTML='<input type="checkbox"><span class="taskname"></span><span class="tag">Nueva</span>';l.querySelector('.taskname').textContent=value;list.appendChild(l);l.querySelector('input').addEventListener('change',()=>{l.classList.toggle('done',l.querySelector('input').checked);updateCount()});});input.value='';updateCount();}
-function renderTasks(){let a=document.getElementById('taskList'),b=document.getElementById('taskList2');b.innerHTML='';[...a.children].forEach(t=>{let c=t.cloneNode(true);c.querySelector('input').addEventListener('change',()=>{c.classList.toggle('done',c.querySelector('input').checked);updateCount()});b.appendChild(c)});}
-function updateCount(){let list=document.getElementById('taskList');let all=[...list.querySelectorAll('input')];let done=all.filter(x=>x.checked).length;document.getElementById('doneCount').textContent=done+' / '+all.length;}
-document.querySelectorAll('#taskList input').forEach(x=>x.addEventListener('change',()=>{x.closest('.task').classList.toggle('done',x.checked);updateCount()}));
-let seconds=1500,interval=null;function draw(){document.getElementById('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
-function toggleTimer(){let btn=document.getElementById('timerBtn');if(interval){clearInterval(interval);interval=null;btn.textContent='▶ Continuar'}else{btn.textContent='Ⅱ Pausar';interval=setInterval(()=>{if(seconds>0){seconds--;draw()}else{clearInterval(interval);interval=null;btn.textContent='▶ Empezar'}},1000)}}
-function resetTimer(){clearInterval(interval);interval=null;seconds=1500;draw();document.getElementById('timerBtn').textContent='▶ Empezar'}
+  // LIFE OS + PocketBase. En este ordenador, PocketBase debe estar ejecutándose.
+  const PB_URL='https://life-os-vccvhc.db.enzonic.com';
+  const AUTH_COLLECTION='usuarios';
+const COLLECTIONS={
+  missions:'misiones',
+  projects:'proyectos',
+  ideas:'ideas'
+};
+  let token=localStorage.getItem('lifeos-token')||'';
+  let currentUser=JSON.parse(localStorage.getItem('lifeos-user')||'null');
+  let data={missions:[],projects:[],ideas:[]};
+  let authMode='login';
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function api(path,options={}){
+    const headers={'Content-Type':'application/json',...(options.headers||{})};
+    if(token)headers.Authorization=token;
+    const res=await fetch(PB_URL+path,{...options,headers});
+    const body=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(body.message||body.data&&Object.values(body.data)[0]?.message||'No se pudo completar la operación.');
+    return body;
+  }
+  function setAuth(user,newToken){token=newToken;currentUser=user;localStorage.setItem('lifeos-token',token);localStorage.setItem('lifeos-user',JSON.stringify(user));}
+  function clearAuth(){token='';currentUser=null;localStorage.removeItem('lifeos-token');localStorage.removeItem('lifeos-user');data={missions:[],projects:[],ideas:[]};}
+  function setAuthMode(mode){authMode=mode;const registering=mode==='register';document.getElementById('authTitle').textContent=registering?'Crea tu cuenta':'Entra en LIFE OS';document.getElementById('authSubtitle').textContent=registering?'Elige un nombre de usuario y una contraseña.':'Accede con tu nombre de usuario y contraseña.';document.getElementById('confirmWrap').style.display=registering?'block':'none';document.getElementById('authConfirm').required=registering;document.getElementById('authSubmit').textContent=registering?'Crear cuenta':'Iniciar sesión';document.getElementById('authToggle').textContent=registering?'Ya tengo cuenta':'Crear cuenta';document.getElementById('authError').textContent='';document.getElementById('authPassword').autocomplete=registering?'new-password':'current-password';}
+  document.getElementById('authToggle').addEventListener('click',()=>setAuthMode(authMode==='login'?'register':'login'));
+  document.getElementById('authForm').addEventListener('submit',async e=>{
+    e.preventDefault();const username=document.getElementById('authUsername').value.trim();const password=document.getElementById('authPassword').value;const error=document.getElementById('authError');const button=document.getElementById('authSubmit');error.textContent='';button.disabled=true;
+    try{
+      if(authMode==='register'){
+        if(password!==document.getElementById('authConfirm').value)throw new Error('Las contraseñas no coinciden.');
+        const internalEmail=username.toLowerCase().replace(/[^a-z0-9._-]/g,'-')+'@lifeos.invalid';
+        await api('/api/collections/'+AUTH_COLLECTION+'/records',{method:'POST',body:JSON.stringify({username,email:internalEmail,password,passwordConfirm:password})});
+      }
+      const auth=await api('/api/collections/'+AUTH_COLLECTION+'/auth-with-password',{method:'POST',body:JSON.stringify({identity:username,password})});
+      setAuth(auth.record,auth.token);await startApp();
+    }catch(err){error.textContent=err.message.includes('Failed to fetch')?'No se puede conectar con PocketBase. Comprueba que sigue abierto en este ordenador.':err.message;}
+    finally{button.disabled=false;}
+  });
+  document.getElementById('logoutBtn').addEventListener('click',()=>{clearAuth();document.getElementById('appShell').style.display='none';document.getElementById('authOverlay').style.display='grid';setAuthMode('login');});
+  async function loadType(type){const collection=COLLECTIONS[type];const result=await api('/api/collections/'+collection+'/records?perPage=200&sort=-created');return result.items.map(r=>type==='missions'?{id:r.id,text:r.title,done:!!r.completed}:type==='projects'?{id:r.id,text:r.title}: {id:r.id,text:r.content});}
+  async function loadAll(){const entries=await Promise.all(Object.keys(COLLECTIONS).map(async type=>[type,await loadType(type)]));data=Object.fromEntries(entries);render();}
+  async function createRecord(type,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records',{method:'POST',body:JSON.stringify({...fields,user:currentUser.id})});await loadAll();}
+  async function updateRecord(type,id,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'PATCH',body:JSON.stringify(fields)});await loadAll();}
+  async function deleteRecord(type,id){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'DELETE'});await loadAll();}
+  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='grid';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';try{await loadAll();}catch(err){document.getElementById('authOverlay').style.display='grid';document.getElementById('appShell').style.display='none';document.getElementById('authError').textContent='No se pudieron cargar tus datos: '+err.message;}}
+  function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titles={home:'Buenos días.',missions:'Tus misiones.',projects:'Tus proyectos.',ideas:'Tu laboratorio de ideas.',ai:'Tu IA personal.'};document.getElementById('pageTitle').textContent=titles[id]||'LIFE OS';}
+  document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
+  document.getElementById('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  document.getElementById('missionForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('missionInput');const value=input.value.trim();if(!value)return;try{await createRecord('missions',{title:value,completed:false});input.value='';}catch(err){alert('No se pudo guardar la misión: '+err.message);}});
+  document.getElementById('projectForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('projectInput');const value=input.value.trim();if(!value)return;try{await createRecord('projects',{title:value,description:'',status:'En construcción'});input.value='';}catch(err){alert('No se pudo guardar el proyecto: '+err.message);}});
+  async function addIdea(value){if(!value.trim())return;try{await createRecord('ideas',{content:value.trim()});}catch(err){alert('No se pudo guardar la idea: '+err.message);}}
+  document.getElementById('ideaForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('ideaInput');addIdea(input.value).then(()=>input.value='');});
+  document.getElementById('quickIdea').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('quickIdeaInput');addIdea(input.value).then(()=>input.value='');});
+  async function removeItem(type,id){try{await deleteRecord(type,id);}catch(err){alert('No se pudo eliminar: '+err.message);}}
+  async function toggleMission(id){const m=data.missions.find(x=>x.id===id);if(m)try{await updateRecord('missions',id,{completed:!m.done});}catch(err){alert('No se pudo actualizar: '+err.message);}}
+  function render(){
+    document.getElementById('activeCount').textContent=data.missions.filter(x=>!x.done).length;document.getElementById('projectCount').textContent=data.projects.length;document.getElementById('ideaCount').textContent=data.ideas.length;
+    const taskHTML=data.missions.slice(0,5).map(m=>`<label class="task ${m.done?'done':''}"><input type="checkbox" ${m.done?'checked':''} onchange="toggleMission('${m.id}')"><span>${esc(m.text)}</span></label>`).join('');document.getElementById('homeTasks').innerHTML=taskHTML||'<div class="empty">Todavía no tienes misiones. Crea la primera.</div>';
+    document.getElementById('missionList').innerHTML=data.missions.map(m=>`<div class="item"><label class="task ${m.done?'done':''}" style="background:none;border:0;padding:0;flex:1"><input type="checkbox" ${m.done?'checked':''} onchange="toggleMission('${m.id}')"><span>${esc(m.text)}</span></label><button class="delete" onclick="removeItem('missions','${m.id}')">Eliminar</button></div>`).join('')||'<div class="empty">Aún no has creado misiones.</div>';
+    document.getElementById('projectList').innerHTML=data.projects.map(p=>`<div class="item"><div><b>${esc(p.text)}</b><p>Proyecto personal · En construcción</p></div><button class="delete" onclick="removeItem('projects','${p.id}')">Eliminar</button></div>`).join('')||'<div class="empty">Tu primer proyecto empieza aquí.</div>';
+    document.getElementById('ideaList').innerHTML=data.ideas.map(i=>`<div class="item"><div>✧ ${esc(i.text)}</div><button class="delete" onclick="removeItem('ideas','${i.id}')">Eliminar</button></div>`).join('')||'<div class="empty">Guarda aquí tus ideas.</div>';
+    const total=data.missions.length,done=data.missions.filter(x=>x.done).length;document.querySelector('.meter span').style.width=(total?Math.round(done/total*100):0)+'%';document.getElementById('sideProgress').textContent=total?`${done} de ${total} misiones completadas`:'Sistema en marcha';
+  }
+  if(token&&currentUser){startApp();}else{setAuthMode('login');}
+  if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-</body></html>
+</body>
+</html>
