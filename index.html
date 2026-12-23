@@ -81,40 +81,28 @@
   </main>
 </div>
 <script>
-  // LIFE OS + PocketBase. En este ordenador, PocketBase debe estar ejecutándose.
+  // LIFE OS conectado a su base de datos online independiente de Drakthar.
   const PB_URL='https://life-os-vccvhc.db.enzonic.com';
   const AUTH_COLLECTION='usuarios';
-const COLLECTIONS={
-  missions:'misiones',
-  projects:'proyectos',
-  ideas:'ideas'
-};
+  const COLLECTIONS={missions:'misiones',projects:'proyectos',ideas:'ideas'};
   let token=localStorage.getItem('lifeos-token')||'';
   let currentUser=JSON.parse(localStorage.getItem('lifeos-user')||'null');
   let data={missions:[],projects:[],ideas:[]};
   let authMode='login';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   async function api(path,options={}){
-  const headers={'Content-Type':'application/json',...(options.headers||{})};
-  if(token)headers.Authorization=token;
-
-  const res=await fetch(PB_URL+path,{...options,headers});
-  const raw=await res.text();
-
-  let body={};
-  try{body=raw?JSON.parse(raw):{};}catch{body={raw};}
-
-  if(!res.ok){
-    throw new Error('HTTP '+res.status+' — '+path+' — '+JSON.stringify(body));
-  }
-
-  return body;
-}
     const headers={'Content-Type':'application/json',...(options.headers||{})};
     if(token)headers.Authorization=token;
-    const res=await fetch(PB_URL+path,{...options,headers});
-    const body=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(JSON.stringify(body.data||body));
+    let res;
+    try { res=await fetch(PB_URL+path,{...options,headers}); }
+    catch(e){ throw new Error('No se pudo conectar con LIFE OS ('+PB_URL+'). Comprueba tu conexión. '+(e.message||'')); }
+    const raw=await res.text();
+    let body={};
+    try{body=raw?JSON.parse(raw):{};}catch{body={raw};}
+    if(!res.ok){
+      const detail=body.message || (body.data?Object.entries(body.data).map(([k,v])=>k+': '+(v.message||v.code||'error')).join(' · '):'');
+      throw new Error('HTTP '+res.status+' en '+path+'. '+(detail||raw||'Error del servidor.'));
+    }
     return body;
   }
   function setAuth(user,newToken){token=newToken;currentUser=user;localStorage.setItem('lifeos-token',token);localStorage.setItem('lifeos-user',JSON.stringify(user));}
@@ -131,7 +119,7 @@ const COLLECTIONS={
       }
       const auth=await api('/api/collections/'+AUTH_COLLECTION+'/auth-with-password',{method:'POST',body:JSON.stringify({identity:username,password})});
       setAuth(auth.record,auth.token);await startApp();
-    }catch(err){error.textContent=err.message.includes('Failed to fetch')?'No se puede conectar con PocketBase. Comprueba que sigue abierto en este ordenador.':err.message;}
+    }catch(err){console.error('LIFE OS: error de acceso',err);error.textContent=err.message||String(err);}
     finally{button.disabled=false;}
   });
   document.getElementById('logoutBtn').addEventListener('click',()=>{clearAuth();document.getElementById('appShell').style.display='none';document.getElementById('authOverlay').style.display='grid';setAuthMode('login');});
@@ -141,32 +129,25 @@ const COLLECTIONS={
   async function updateRecord(type,id,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'PATCH',body:JSON.stringify(fields)});await loadAll();}
   async function deleteRecord(type,id){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'DELETE'});await loadAll();}
   async function startApp(){
-  document.getElementById('authOverlay').style.display='none';
-  document.getElementById('appShell').style.display='grid';
-  document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';
-
-  try {
-    await loadAll();
-  } catch(err) {
-    console.error('Error cargando LIFE OS:', err);
-
-    document.getElementById('appShell').style.display='grid';
     document.getElementById('authOverlay').style.display='none';
-
-    alert(
-      'Has iniciado sesión, pero hay un problema cargando tus datos.\n\n' +
-      'Error: ' + (err.message || String(err))
-    );
+    document.getElementById('appShell').style.display='grid';
+    document.getElementById('signedUser').textContent=currentUser?.username||'Mi cuenta';
+    try{await loadAll();}
+    catch(err){
+      console.error('LIFE OS: error cargando datos',err);
+      document.getElementById('appShell').style.display='grid';
+      document.getElementById('authOverlay').style.display='none';
+      alert(`Has iniciado sesión, pero no se pudieron cargar tus datos.\n\n${err.message}\n\nComprueba las reglas API de misiones, proyectos e ideas.`);
+    }
   }
-}
   function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titles={home:'Buenos días.',missions:'Tus misiones.',projects:'Tus proyectos.',ideas:'Tu laboratorio de ideas.',ai:'Tu IA personal.'};document.getElementById('pageTitle').textContent=titles[id]||'LIFE OS';}
   document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
   document.getElementById('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
   document.getElementById('missionForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('missionInput');const value=input.value.trim();if(!value)return;try{await createRecord('missions',{title:value,completed:false});input.value='';}catch(err){alert('No se pudo guardar la misión: '+err.message);}});
   document.getElementById('projectForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('projectInput');const value=input.value.trim();if(!value)return;try{await createRecord('projects',{title:value,description:'',status:'En construcción'});input.value='';}catch(err){alert('No se pudo guardar el proyecto: '+err.message);}});
   async function addIdea(value){if(!value.trim())return;try{await createRecord('ideas',{content:value.trim()});}catch(err){alert('No se pudo guardar la idea: '+err.message);}}
-  document.getElementById('ideaForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('ideaInput');addIdea(input.value).then(()=>input.value='');});
-  document.getElementById('quickIdea').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('quickIdeaInput');addIdea(input.value).then(()=>input.value='');});
+  document.getElementById('ideaForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('ideaInput');const value=input.value.trim();if(!value)return;await addIdea(value);input.value='';});
+  document.getElementById('quickIdea').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('quickIdeaInput');const value=input.value.trim();if(!value)return;await addIdea(value);input.value='';});
   async function removeItem(type,id){try{await deleteRecord(type,id);}catch(err){alert('No se pudo eliminar: '+err.message);}}
   async function toggleMission(id){const m=data.missions.find(x=>x.id===id);if(m)try{await updateRecord('missions',id,{completed:!m.done});}catch(err){alert('No se pudo actualizar: '+err.message);}}
   function render(){
@@ -177,7 +158,7 @@ const COLLECTIONS={
     document.getElementById('ideaList').innerHTML=data.ideas.map(i=>`<div class="item"><div>✧ ${esc(i.text)}</div><button class="delete" onclick="removeItem('ideas','${i.id}')">Eliminar</button></div>`).join('')||'<div class="empty">Guarda aquí tus ideas.</div>';
     const total=data.missions.length,done=data.missions.filter(x=>x.done).length;document.querySelector('.meter span').style.width=(total?Math.round(done/total*100):0)+'%';document.getElementById('sideProgress').textContent=total?`${done} de ${total} misiones completadas`:'Sistema en marcha';
   }
-  if(token&&currentUser){startApp();}else{setAuthMode('login');}
+  if(token&&currentUser){startApp().catch(err=>{console.error(err);alert('Error al abrir LIFE OS: '+(err.message||err));});}else{setAuthMode('login');}
   if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
