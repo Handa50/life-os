@@ -85,7 +85,11 @@
   // Se elimina /api final si se pega por error la dirección completa del endpoint.
   const PB_URL='https://life-os-vccvhc.db.enzonic.com'.replace(/\/api\/?$/,'').replace(/\/$/,'');
   const AUTH_COLLECTION='usuarios';
-  const COLLECTIONS={missions:'misiones',projects:'proyectos',ideas:'ideas'};
+  const COLLECTIONS={
+  missions:'lifeos_missions',
+  projects:'lifeos_projects',
+  ideas:'lifeos_ideas'
+};
   let token=localStorage.getItem('lifeos-token')||'';
   let currentUser=JSON.parse(localStorage.getItem('lifeos-user')||'null');
   let data={missions:[],projects:[],ideas:[]};
