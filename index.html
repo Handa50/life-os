@@ -99,7 +99,7 @@ const COLLECTIONS={
     if(token)headers.Authorization=token;
     const res=await fetch(PB_URL+path,{...options,headers});
     const body=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(body.message||body.data&&Object.values(body.data)[0]?.message||'No se pudo completar la operación.');
+    if(!res.ok)throw new Error(JSON.stringify(body.data||body));
     return body;
   }
   function setAuth(user,newToken){token=newToken;currentUser=user;localStorage.setItem('lifeos-token',token);localStorage.setItem('lifeos-user',JSON.stringify(user));}
