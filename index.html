@@ -95,6 +95,21 @@ const COLLECTIONS={
   let authMode='login';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   async function api(path,options={}){
+  const headers={'Content-Type':'application/json',...(options.headers||{})};
+  if(token)headers.Authorization=token;
+
+  const res=await fetch(PB_URL+path,{...options,headers});
+  const raw=await res.text();
+
+  let body={};
+  try{body=raw?JSON.parse(raw):{};}catch{body={raw};}
+
+  if(!res.ok){
+    throw new Error('HTTP '+res.status+' — '+path+' — '+JSON.stringify(body));
+  }
+
+  return body;
+}
     const headers={'Content-Type':'application/json',...(options.headers||{})};
     if(token)headers.Authorization=token;
     const res=await fetch(PB_URL+path,{...options,headers});
