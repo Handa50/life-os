@@ -662,6 +662,13 @@ document.getElementById('aiForm').addEventListener('submit', async (e) => {
     }
 
     loading.textContent = result.response;
+    if (result.action) {
+  try {
+    await executeAIAction(result.action);
+  } catch (actionError) {
+    alert('No se pudo ejecutar la acción: ' + actionError.message);
+  }
+}
 
     aiConversation.push({
       role: 'assistant',
