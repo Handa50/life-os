@@ -186,7 +186,51 @@
 </section>
     <section class="view" id="projects"><div class="eyebrow">CONSTRUYE ALGO</div><h2>Proyectos</h2><p class="sub">Tus ideas en proceso, en un solo lugar.</p><form class="form" id="projectForm"><input id="projectInput" placeholder="Nombre del proyecto" required><button class="primary">+ Crear proyecto</button></form><div class="list" id="projectList"></div></section>
     <section class="view" id="ideas"><div class="eyebrow">CAPTURA E INSPIRACIÓN</div><h2>Ideas</h2><p class="sub">Un sitio seguro para tus ocurrencias.</p><form class="form" id="ideaForm"><input id="ideaInput" placeholder="Escribe una idea..." required><button class="primary">+ Guardar idea</button></form><div class="list" id="ideaList"></div></section>
-    <section class="view" id="ai"><div class="eyebrow">INTELIGENCIA PERSONAL</div><h2>IA personal</h2><div class="ai-box"><div class="logo">◈</div><h3>Tu copiloto está en preparación.</h3><p>Esta primera versión deja preparada la sección. En la siguiente fase conectaremos una IA real para ayudarte con tus misiones, ideas y proyectos.</p><div class="notice">No vamos a fingir que hay una IA conectada cuando todavía no la hemos integrado. Primero construiremos una base sólida.</div></div></section>
+    <section class="view" id="ai">   <div class="eyebrow">INTELIGENCIA PERSONAL</div>   <h2>LIFE OS AI</h2>
+
+&#x20; <div class="ai-chat">
+
+
+<div class="ai-header">
+  <div class="ai-avatar">◈</div>
+  <div>
+    <h3>Tu asistente personal</h3>
+    <span>Preparado para ayudarte</span>
+  </div>
+  <div class="ai-status"></div>
+</div>
+
+<div class="ai-messages" id="aiMessages">
+  <div class="ai-message assistant">
+    <div class="ai-message-avatar">◈</div>
+    <div class="ai-bubble">
+      ¡Hola! Soy LIFE OS AI. Estoy aquí para ayudarte a organizar tus misiones,
+      desarrollar tus proyectos y convertir tus ideas en realidad. 🚀
+      <br><br>
+      ¿Qué vamos a conseguir hoy?
+    </div>
+  </div>
+</div>
+
+<form class="ai-input-area" id="aiForm">
+  <input
+    type="text"
+    id="aiInput"
+    placeholder="Escribe un mensaje..."
+    autocomplete="off"
+    required
+  >
+  <button type="submit" id="aiSend">➤</button>
+</form>
+
+<div class="ai-footer">
+  LIFE OS AI · ASISTENTE PERSONAL
+</div>
+
+
+&#x20; </div>
+</section>
+
   </main>
 </div>
 <script>
