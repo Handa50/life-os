@@ -577,6 +577,34 @@ function renderCalendar(){
   });
 }
 const aiConversation = [];
+async function executeAIAction(action) {
+  if (!action || !action.type) return;
+
+  if (action.type === 'create_mission') {
+    const confirmed = confirm(
+      '¿Quieres crear esta misión?\n\n' +
+      action.title +
+      (action.dueDate ? '\nFecha: ' + action.dueDate : '')
+    );
+
+    if (!confirmed) return;
+
+    const fields = {
+      title: action.title,
+      completed: false
+    };
+
+    if (action.dueDate) {
+      fields.due_date = new Date(
+        action.dueDate + 'T12:00:00'
+      ).toISOString();
+    }
+
+    await createRecord('missions', fields);
+
+    alert('¡Misión creada correctamente! 🚀');
+  }
+}
 
 document.getElementById('aiForm').addEventListener('submit', async (e) => {
   e.preventDefault();
