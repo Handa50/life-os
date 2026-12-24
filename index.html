@@ -729,11 +729,19 @@ document.getElementById('aiForm').addEventListener('submit', async (e) => {
     : JSON.stringify(result.response))
   + '\n\nACCIÓN RECIBIDA: '
   + JSON.stringify(result.action);
-    if (result.action) {
-    console.log('ACCIÓN RECIBIDA:', result.action);
-console.log('TIPO DE ACCIÓN:', typeof result.action);
+    let action = result.action;
+
+if (typeof action === 'string') {
   try {
-    await executeAIAction(result.action);
+    action = JSON.parse(action);
+  } catch (error) {
+    action = null;
+  }
+}
+
+if (action && action.type) {
+  try {
+    await executeAIAction(action);
   } catch (actionError) {
     alert('No se pudo ejecutar la acción: ' + actionError.message);
   }
