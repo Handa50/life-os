@@ -580,6 +580,7 @@ const aiConversation = [];
 async function executeAIAction(action) {
   if (!action || !action.type) return;
 
+  // CREAR MISIÓN
   if (action.type === 'create_mission') {
     const confirmed = confirm(
       '¿Quieres crear esta misión?\n\n' +
@@ -601,8 +602,64 @@ async function executeAIAction(action) {
     }
 
     await createRecord('missions', fields);
-
     alert('¡Misión creada correctamente! 🚀');
+  }
+
+  // GUARDAR IDEA
+  else if (action.type === 'create_idea') {
+    const confirmed = confirm(
+      '¿Quieres guardar esta idea?\n\n' + action.content
+    );
+
+    if (!confirmed) return;
+
+    await createRecord('ideas', {
+      content: action.content
+    });
+
+    alert('¡Idea guardada correctamente! 💡');
+  }
+
+  // CREAR PROYECTO
+  else if (action.type === 'create_project') {
+    const confirmed = confirm(
+      '¿Quieres crear este proyecto?\n\n' + action.title
+    );
+
+    if (!confirmed) return;
+
+    await createRecord('projects', {
+      title: action.title,
+      description: '',
+      status: 'En construcción'
+    });
+
+    alert('¡Proyecto creado correctamente! 🚀');
+  }
+
+  // COMPLETAR MISIÓN
+  else if (action.type === 'complete_mission') {
+    const mission = data.missions.find(
+      m => m.id === action.missionId
+    );
+
+    if (!mission || mission.done) {
+      alert('No encuentro esa misión pendiente.');
+      return;
+    }
+
+    const confirmed = confirm(
+      '¿Quieres marcar esta misión como completada?\n\n' +
+      mission.text
+    );
+
+    if (!confirmed) return;
+
+    await updateRecord('missions', mission.id, {
+      completed: true
+    });
+
+    alert('¡Misión completada! 🏆');
   }
 }
 
