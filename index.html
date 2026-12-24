@@ -613,11 +613,16 @@ async function executeAIAction(action) {
 
     if (!confirmed) return;
 
-    await createRecord('ideas', {
-      content: action.content
-    });
+    try {
+  await createRecord('ideas', {
+    content: action.content
+  });
 
-    alert('¡Idea guardada correctamente! 💡');
+  alert('¡Idea guardada correctamente! 💡');
+} catch (error) {
+  alert('ERROR GUARDANDO IDEA: ' + error.message);
+  console.error(error);
+}
   }
 
   // CREAR PROYECTO
