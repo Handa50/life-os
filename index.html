@@ -798,6 +798,10 @@ button{transition:all .22s ease}
   .content-grid{grid-template-columns:1fr}
 }
 
+
+.profile-layout{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.25fr);gap:18px;margin-top:22px;align-items:start}.profile-photo-card{text-align:center;padding:30px 20px}.profile-photo{width:142px;height:142px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 30% 20%,#3c7d79,#142536 65%);border:2px solid #63f5a8aa;box-shadow:0 0 35px #63f5a822;font-size:52px;color:#dffff0;background-size:cover;background-position:center}.profile-photo.has-image{color:transparent}.profile-upload{display:inline-flex;margin-top:12px;padding:11px 16px;border:1px solid #63f5a877;border-radius:12px;color:var(--green);cursor:pointer}.profile-remove{display:block;margin:12px auto 0;background:transparent;border:0;color:#9aabb5;font-size:12px;cursor:pointer}.profile-fields{display:grid;gap:10px}.profile-fields label{font-size:12px;color:#a8bec1;margin-top:5px}.profile-fields input,.profile-fields textarea{width:100%;padding:13px 14px;border:1px solid #304752;border-radius:12px;background:#0a141e;color:#eef8f3;font:inherit;outline:none}.profile-fields textarea{resize:vertical}.profile-fields input:focus,.profile-fields textarea:focus{border-color:var(--green)}.profile-count{font-size:11px;color:var(--muted);text-align:right;margin-top:-7px}.profile-message{font-size:12px;color:var(--green);min-height:16px;margin:0}.user-tools .avatar{border:1px solid #63f5a877;cursor:pointer;background-size:cover;background-position:center;overflow:hidden}
+@media(max-width:650px){.profile-layout{grid-template-columns:1fr}.profile-photo-card{padding:24px 16px}}
+
 </style>
 </head>
 <body>
@@ -829,11 +833,12 @@ button{transition:all .22s ease}
       <button data-view="projects"><span class="ico">▣</span>Proyectos</button>
       <button data-view="ideas"><span class="ico">✧</span>Ideas</button>
       <button data-view="ai"><span class="ico">◈</span>IA personal</button>
+      <button data-view="profile"><span class="ico">◉</span>Mi perfil</button>
     </nav></div>
     <div class="side-bottom"><small>Tu progreso</small><b id="sideProgress">Sistema en marcha</b><div class="meter"><span></span></div></div>
   </aside>
   <main>
-    <header class="top"><div><div class="eyebrow">TU CENTRO DE CONTROL</div><h1 id="pageTitle">Buenos días.</h1><div class="date" id="today"></div></div><div class="user-tools"><span class="sub" id="signedUser"></span><button class="logout" id="logoutBtn">Cerrar sesión</button><div class="avatar">L</div></div></header>
+    <header class="top"><div><div class="eyebrow">TU CENTRO DE CONTROL</div><h1 id="pageTitle">Buenos días.</h1><div class="date" id="today"></div></div><div class="user-tools"><span class="sub" id="signedUser"></span><button class="logout" id="logoutBtn">Cerrar sesión</button><button class="avatar" id="headerAvatar" type="button" title="Abrir mi perfil" onclick="showView('profile')">L</button></div></header>
     <section class="view active" id="home">
       <div class="hero"><div class="eyebrow">LIFE OS / VERSIÓN 0.1</div><h2>Tu vida. Tus ideas. Tu siguiente nivel.</h2><p>Un espacio para transformar lo que tienes en mente en cosas que realmente haces.</p><button class="primary" onclick="showView('missions')">Ver mis misiones →</button></div>
       <div class="stats">
@@ -914,6 +919,27 @@ button{transition:all .22s ease}
 &#x20; </div>
 </section>
 
+    <section class="view" id="profile">
+      <div class="eyebrow">IDENTIDAD PERSONAL</div><h2>Mi perfil</h2>
+      <p class="sub">Personaliza tu espacio. Los cambios se guardan en tu cuenta y se sincronizan entre dispositivos.</p>
+      <form class="profile-layout" id="profileForm">
+        <div class="card profile-photo-card">
+          <div class="profile-photo" id="profileAvatarPreview">L</div>
+          <h3>Tu foto de perfil</h3><p class="sub">JPG, PNG o WEBP · Máximo 5 MB</p>
+          <label class="profile-upload" for="profileAvatarInput">📷 Elegir fotografía</label>
+          <input id="profileAvatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button class="profile-remove" type="button" id="profileRemovePhoto">Quitar foto seleccionada</button>
+        </div>
+        <div class="card profile-fields">
+          <label for="profileUsername">Nombre de usuario</label><input id="profileUsername" maxlength="50" required autocomplete="username">
+          <label for="profileDisplayName">Nombre para mostrar</label><input id="profileDisplayName" maxlength="50" placeholder="¿Cómo quieres que te llamen?">
+          <label for="profileBio">Biografía</label><textarea id="profileBio" maxlength="300" rows="4" placeholder="Cuéntanos algo sobre ti..."></textarea>
+          <div class="profile-count" id="bioCount">0 / 300</div>
+          <button class="primary" id="saveProfileBtn" type="submit">Guardar cambios</button>
+          <p class="profile-message" id="profileMessage" role="status"></p>
+        </div>
+      </form>
+    </section>
   </main>
 </div>
 <script>
@@ -932,7 +958,8 @@ button{transition:all .22s ease}
   let authMode='login';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   async function api(path,options={}){
-    const headers={'Content-Type':'application/json',...(options.headers||{})};
+    const headers={...(options.headers||{})};
+    if(!(options.body instanceof FormData))headers['Content-Type']='application/json';
     if(token)headers.Authorization=token;
     const url=PB_URL+path;
     let res;
@@ -974,14 +1001,61 @@ button{transition:all .22s ease}
   async function createRecord(type,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records',{method:'POST',body:JSON.stringify({...fields,user:currentUser.id})});await loadAll();}
   async function updateRecord(type,id,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'PATCH',body:JSON.stringify(fields)});await loadAll();}
   async function deleteRecord(type,id){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'DELETE'});await loadAll();}
-  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='grid';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';try{await loadAll();}catch(err){console.error(err);document.getElementById('appShell').style.display='grid';document.getElementById('authOverlay').style.display='none';alert('Sesión iniciada, pero no se pudieron cargar los datos.\n\n'+err.message);}}
+  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='grid';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';refreshProfileUI();try{await loadAll();}catch(err){console.error(err);document.getElementById('appShell').style.display='grid';document.getElementById('authOverlay').style.display='none';alert('Sesión iniciada, pero no se pudieron cargar los datos.\n\n'+err.message);}}
+  function avatarFileUrl(user){
+    if(!user||!user.avatar)return '';
+    return PB_URL+'/api/files/'+encodeURIComponent(AUTH_COLLECTION)+'/'+encodeURIComponent(user.id)+'/'+encodeURIComponent(user.avatar);
+  }
+  function refreshProfileUI(){
+    if(!currentUser)return;
+    const name=currentUser.display_name||currentUser.username||'L';
+    const url=avatarFileUrl(currentUser);
+    const preview=document.getElementById('profileAvatarPreview');
+    const header=document.getElementById('headerAvatar');
+    if(preview){preview.textContent=url?'':name.trim().charAt(0).toUpperCase();preview.style.backgroundImage=url?'url("'+url.replace(/"/g,'%22')+'")':'';preview.classList.toggle('has-image',!!url);}
+    if(header){header.textContent=url?'':name.trim().charAt(0).toUpperCase();header.style.backgroundImage=url?'url("'+url.replace(/"/g,'%22')+'")':'';}
+    const username=document.getElementById('profileUsername');
+    if(username)username.value=currentUser.username||'';
+    const display=document.getElementById('profileDisplayName');
+    if(display)display.value=currentUser.display_name||'';
+    const bio=document.getElementById('profileBio');
+    if(bio){bio.value=currentUser.bio||'';document.getElementById('bioCount').textContent=bio.value.length+' / 300';}
+    document.getElementById('signedUser').textContent=currentUser.display_name||currentUser.username||'Mi cuenta';
+  }
+  let selectedAvatarFile=null;
+  document.getElementById('profileAvatarInput').addEventListener('change',e=>{
+    const file=e.target.files&&e.target.files[0];if(!file)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('Elige una imagen JPG, PNG o WEBP.');e.target.value='';return;}
+    if(file.size>5*1024*1024){alert('La imagen no puede superar los 5 MB.');e.target.value='';return;}
+    selectedAvatarFile=file;
+    const reader=new FileReader();reader.onload=()=>{const preview=document.getElementById('profileAvatarPreview');preview.style.backgroundImage='url("'+reader.result+'")';preview.classList.add('has-image');preview.textContent='';};reader.readAsDataURL(file);
+  });
+  document.getElementById('profileRemovePhoto').addEventListener('click',()=>{
+    selectedAvatarFile=null;document.getElementById('profileAvatarInput').value='';
+    const preview=document.getElementById('profileAvatarPreview');preview.style.backgroundImage='';preview.classList.remove('has-image');preview.textContent=(currentUser?.display_name||currentUser?.username||'L').trim().charAt(0).toUpperCase();
+  });
+  document.getElementById('profileBio').addEventListener('input',e=>{document.getElementById('bioCount').textContent=e.target.value.length+' / 300';});
+  document.getElementById('profileForm').addEventListener('submit',async e=>{
+    e.preventDefault();const button=document.getElementById('saveProfileBtn');const message=document.getElementById('profileMessage');
+    const username=document.getElementById('profileUsername').value.trim();const display_name=document.getElementById('profileDisplayName').value.trim();const bio=document.getElementById('profileBio').value.trim();
+    if(!username){message.textContent='El nombre de usuario no puede estar vacío.';return;}
+    button.disabled=true;message.textContent='Guardando cambios...';
+    try{
+      let updated;
+      if(selectedAvatarFile){const form=new FormData();form.append('username',username);form.append('display_name',display_name);form.append('bio',bio);form.append('avatar',selectedAvatarFile);updated=await api('/api/collections/'+AUTH_COLLECTION+'/records/'+currentUser.id,{method:'PATCH',body:form});}
+      else{updated=await api('/api/collections/'+AUTH_COLLECTION+'/records/'+currentUser.id,{method:'PATCH',body:JSON.stringify({username,display_name,bio})});}
+      currentUser={...currentUser,...updated};localStorage.setItem('lifeos-user',JSON.stringify(currentUser));selectedAvatarFile=null;document.getElementById('profileAvatarInput').value='';refreshProfileUI();message.textContent='✓ Perfil actualizado y sincronizado.';
+    }catch(err){message.textContent='No se pudo guardar: '+err.message;}
+    finally{button.disabled=false;}
+  });
   function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titles={
   home:'Buenos días.',
   missions:'Tus misiones.',
   calendar:'Tu calendario.',
   projects:'Tus proyectos.',
   ideas:'Tu laboratorio de ideas.',
-  ai:'Tu IA personal.'
+  ai:'Tu IA personal.',
+  profile:'Tu perfil.'
 };document.getElementById('pageTitle').textContent=titles[id]||'LIFE OS';}
   document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
   document.getElementById('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
