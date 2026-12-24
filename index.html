@@ -636,7 +636,7 @@ document.getElementById('aiForm').addEventListener('submit', async (e) => {
     });
 
   } catch (error) {
-    loading.textContent = 'No he podido conectar con la IA. Inténtalo de nuevo.';
+    loading.textContent = 'ERROR: ' + error.message;
     console.error(error);
   }
 
