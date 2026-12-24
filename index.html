@@ -661,7 +661,9 @@ document.getElementById('aiForm').addEventListener('submit', async (e) => {
       throw new Error(result.error || 'Error de conexión');
     }
 
-    loading.textContent = result.response;
+    loading.textContent = typeof result.response === 'string'
+  ? result.response
+  : JSON.stringify(result.response);
     if (result.action) {
   try {
     await executeAIAction(result.action);
