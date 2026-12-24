@@ -31,6 +31,90 @@
     .mobile-brand{display:none}
     @media(max-width:850px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:5;bottom:0;left:0;right:0;height:68px;padding:7px 10px;border-right:0;border-top:1px solid var(--line);background:#090e19f5;display:block}.brand,.nav-label,.side-bottom{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{display:flex;flex-direction:column;gap:1px;padding:5px 7px;font-size:10px;flex:1;text-align:center}.nav .ico{font-size:17px}main{padding:22px 16px 95px}.content-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.top{margin-bottom:22px}.date{display:none}}
     @media(max-width:430px){.stats{grid-template-columns:repeat(3,1fr)}.stat small{font-size:10px}.hero{padding:20px}.form{flex-wrap:wrap}.form input{flex-basis:100%}}
+  .calendar-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.calendar-header h2{
+  text-transform:capitalize;
+  font-size:20px;
+}
+
+.calendar-header button{
+  background:#202b40;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:10px 15px;
+  cursor:pointer;
+}
+
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:8px;
+}
+
+.calendar-day{
+  min-height:85px;
+  padding:9px;
+  background:#151d2d;
+  border:1px solid #29364c;
+  border-radius:12px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.calendar-day.today{
+  border:2px solid #53f29a;
+}
+
+.calendar-day.empty{
+  background:transparent;
+  border:0;
+}
+
+.calendar-day .day-number{
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.calendar-day .day-mission{
+  background:#244c40;
+  color:#8dffc7;
+  padding:4px;
+  border-radius:5px;
+  margin-top:4px;
+  font-size:11px;
+}
+
+.calendar-weekday{
+  text-align:center;
+  color:#9ba9bd;
+  font-size:12px;
+  padding:8px 0;
+}
+
+.upcoming-item{
+  padding:12px;
+  border-bottom:1px solid #29364c;
+}
+
+.upcoming-item small{
+  display:block;
+  color:#53f29a;
+  margin-top:5px;
+}
+
+@media(max-width:600px){
+  .calendar-grid{gap:3px}
+  .calendar-day{min-height:65px;padding:4px;font-size:11px}
+  .calendar-day .day-mission{font-size:9px}
+}
   </style>
 </head>
 <body>
@@ -56,6 +140,9 @@
     <div><div class="nav-label">ESPACIO PERSONAL</div><nav class="nav" id="nav">
       <button class="active" data-view="home"><span class="ico">⌂</span>Inicio</button>
       <button data-view="missions"><span class="ico">◎</span>Misiones</button>
+      <button data-view="calendar">
+  <span class="ico">▦</span>Calendario
+</button>
       <button data-view="projects"><span class="ico">▣</span>Proyectos</button>
       <button data-view="ideas"><span class="ico">✧</span>Ideas</button>
       <button data-view="ai"><span class="ico">◈</span>IA personal</button>
@@ -76,7 +163,27 @@
         <div class="card"><div class="section-head" style="margin-top:0"><h3>Centro de ideas</h3><span class="sub">CAPTURA RÁPIDA</span></div><div class="sub">No dejes que se te escape una buena idea.</div><form class="form" id="quickIdea"><input id="quickIdeaInput" placeholder="Tengo una idea..." required><button class="primary">Guardar</button></form><div class="notice">Tus datos se sincronizan con tu cuenta LIFE OS para usarlos en tus dispositivos.</div></div>
       </div>
     </section>
-    <section class="view" id="missions"><div class="eyebrow">OBJETIVOS Y ACCIÓN</div><h2>Misiones</h2><p class="sub">Convierte tus objetivos en pequeños pasos.</p><form class="form" id="missionForm"><input id="missionInput" placeholder="Ej. Leer 15 minutos" required><button class="primary">+ Añadir misión</button></form><div class="list" id="missionList"></div></section>
+    <section class="view" id="missions"><div class="eyebrow">OBJETIVOS Y ACCIÓN</div><h2>Misiones</h2><p class="sub">Convierte tus objetivos en pequeños pasos.</p><form class="form" id="missionForm">
+  <input id="missionInput" placeholder="Ej. Leer 15 minutos" required>
+  <input id="missionDate" type="date" title="Fecha de la misión">
+  <button class="primary">+ Añadir misión</button>
+</form><div class="list" id="missionList"></div></section>
+    <section class="view" id="calendar">
+  <div class="card">
+    <div class="calendar-header">
+      <button onclick="changeCalendarMonth(-1)">❮</button>
+      <h2 id="calendarMonth">Mes</h2>
+      <button onclick="changeCalendarMonth(1)">❯</button>
+    </div>
+
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>📌 Próximas misiones</h2>
+    <div id="upcomingMissions"></div>
+  </div>
+</section>
     <section class="view" id="projects"><div class="eyebrow">CONSTRUYE ALGO</div><h2>Proyectos</h2><p class="sub">Tus ideas en proceso, en un solo lugar.</p><form class="form" id="projectForm"><input id="projectInput" placeholder="Nombre del proyecto" required><button class="primary">+ Crear proyecto</button></form><div class="list" id="projectList"></div></section>
     <section class="view" id="ideas"><div class="eyebrow">CAPTURA E INSPIRACIÓN</div><h2>Ideas</h2><p class="sub">Un sitio seguro para tus ocurrencias.</p><form class="form" id="ideaForm"><input id="ideaInput" placeholder="Escribe una idea..." required><button class="primary">+ Guardar idea</button></form><div class="list" id="ideaList"></div></section>
     <section class="view" id="ai"><div class="eyebrow">INTELIGENCIA PERSONAL</div><h2>IA personal</h2><div class="ai-box"><div class="logo">◈</div><h3>Tu copiloto está en preparación.</h3><p>Esta primera versión deja preparada la sección. En la siguiente fase conectaremos una IA real para ayudarte con tus misiones, ideas y proyectos.</p><div class="notice">No vamos a fingir que hay una IA conectada cuando todavía no la hemos integrado. Primero construiremos una base sólida.</div></div></section>
@@ -131,22 +238,140 @@
     finally{button.disabled=false;}
   });
   document.getElementById('logoutBtn').addEventListener('click',()=>{clearAuth();document.getElementById('appShell').style.display='none';document.getElementById('authOverlay').style.display='grid';setAuthMode('login');});
-  async function loadType(type){const collection=COLLECTIONS[type];const result=await api('/api/collections/'+encodeURIComponent(collection)+'/records?perPage=200&sort=-created');return (result.items||[]).map(r=>type==='missions'?{id:r.id,text:r.title,done:!!r.completed}:type==='projects'?{id:r.id,text:r.title}: {id:r.id,text:r.content});}
+  async function loadType(type){const collection=COLLECTIONS[type];const result=await api('/api/collections/'+encodeURIComponent(collection)+'/records?perPage=200&sort=-created');return (result.items||[]).map(r=>type==='missions'
+  ?{id:r.id,text:r.title,done:!!r.completed,dueDate:r.due_date||''}
+  :type==='projects'
+    ?{id:r.id,text:r.title}
+    :{id:r.id,text:r.content});}
   async function loadAll(){for(const type of Object.keys(COLLECTIONS)){try{data[type]=await loadType(type);}catch(err){throw new Error('Error cargando la colección «'+COLLECTIONS[type]+'»: '+err.message);}}render();}
   async function createRecord(type,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records',{method:'POST',body:JSON.stringify({...fields,user:currentUser.id})});await loadAll();}
   async function updateRecord(type,id,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'PATCH',body:JSON.stringify(fields)});await loadAll();}
   async function deleteRecord(type,id){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'DELETE'});await loadAll();}
   async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='grid';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';try{await loadAll();}catch(err){console.error(err);document.getElementById('appShell').style.display='grid';document.getElementById('authOverlay').style.display='none';alert('Sesión iniciada, pero no se pudieron cargar los datos.\n\n'+err.message);}}
-  function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titles={home:'Buenos días.',missions:'Tus misiones.',projects:'Tus proyectos.',ideas:'Tu laboratorio de ideas.',ai:'Tu IA personal.'};document.getElementById('pageTitle').textContent=titles[id]||'LIFE OS';}
+  function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titles={
+  home:'Buenos días.',
+  missions:'Tus misiones.',
+  calendar:'Tu calendario.',
+  projects:'Tus proyectos.',
+  ideas:'Tu laboratorio de ideas.',
+  ai:'Tu IA personal.'
+};document.getElementById('pageTitle').textContent=titles[id]||'LIFE OS';}
   document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
   document.getElementById('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
-  document.getElementById('missionForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('missionInput');const value=input.value.trim();if(!value)return;try{await createRecord('missions',{title:value,completed:false});input.value='';}catch(err){alert('No se pudo guardar la misión: '+err.message);}});
+  document.getElementById('missionForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const input=document.getElementById('missionInput');
+  const dateInput=document.getElementById('missionDate');
+  const value=input.value.trim();
+
+  if(!value)return;
+
+  try{
+    const fields={
+      title:value,
+      completed:false
+    };
+
+    if(dateInput.value){
+      fields.due_date=new Date(dateInput.value+'T12:00:00').toISOString();
+    }
+
+    await createRecord('missions',fields);
+
+    input.value='';
+    dateInput.value='';
+  }catch(err){
+    alert('No se pudo guardar la misión: '+err.message);
+  }
+});
   document.getElementById('projectForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('projectInput');const value=input.value.trim();if(!value)return;try{await createRecord('projects',{title:value,description:'',status:'En construcción'});input.value='';}catch(err){alert('No se pudo guardar el proyecto: '+err.message);}});
   async function addIdea(value){if(!value.trim())return;try{await createRecord('ideas',{content:value.trim()});}catch(err){alert('No se pudo guardar la idea: '+err.message);}}
   document.getElementById('ideaForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('ideaInput');addIdea(input.value).then(()=>input.value='');});
   document.getElementById('quickIdea').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('quickIdeaInput');addIdea(input.value).then(()=>input.value='');});
   async function removeItem(type,id){try{await deleteRecord(type,id);}catch(err){alert('No se pudo eliminar: '+err.message);}}
   async function toggleMission(id){const m=data.missions.find(x=>x.id===id);if(m)try{await updateRecord('missions',id,{completed:!m.done});}catch(err){alert('No se pudo actualizar: '+err.message);}}
+  let calendarCursor = new Date();
+
+function changeCalendarMonth(amount){
+  calendarCursor.setMonth(calendarCursor.getMonth()+amount);
+  renderCalendar();
+}
+
+function renderCalendar(){
+  const grid=document.getElementById('calendarGrid');
+  const monthTitle=document.getElementById('calendarMonth');
+  const upcoming=document.getElementById('upcomingMissions');
+
+  if(!grid || !monthTitle || !upcoming) return;
+
+  const year=calendarCursor.getFullYear();
+  const month=calendarCursor.getMonth();
+
+  monthTitle.textContent=new Intl.DateTimeFormat('es-ES',{
+    month:'long',
+    year:'numeric'
+  }).format(calendarCursor);
+
+  const firstDay=new Date(year,month,1);
+  const totalDays=new Date(year,month+1,0).getDate();
+  const offset=(firstDay.getDay()+6)%7;
+
+  const weekdays=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+
+  let html=weekdays.map(d=>
+    `<div class="calendar-weekday">${d}</div>`
+  ).join('');
+
+  for(let i=0;i<offset;i++){
+    html+='<div class="calendar-day empty"></div>';
+  }
+
+  const today=new Date();
+  const todayKey=[
+    today.getFullYear(),
+    String(today.getMonth()+1).padStart(2,'0'),
+    String(today.getDate()).padStart(2,'0')
+  ].join('-');
+
+  for(let day=1;day<=totalDays;day++){
+    const key=[
+      year,
+      String(month+1).padStart(2,'0'),
+      String(day).padStart(2,'0')
+    ].join('-');
+
+    const missions=data.missions.filter(m=>
+      m.dueDate && m.dueDate.slice(0,10)===key
+    );
+
+    const missionHTML=missions.map(m=>
+      `<div class="day-mission">${esc(m.text)}</div>`
+    ).join('');
+
+    html+=`
+      <div class="calendar-day ${key===todayKey?'today':''}">
+        <div class="day-number">${day}</div>
+        ${missionHTML}
+      </div>
+    `;
+  }
+
+  grid.innerHTML=html;
+
+  const pending=data.missions
+    .filter(m=>m.dueDate && !m.done)
+    .sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+
+  upcoming.innerHTML=pending.length
+    ?pending.map(m=>`
+      <div class="upcoming-item">
+        ${esc(m.text)}
+        <small>${new Date(m.dueDate).toLocaleDateString('es-ES')}</small>
+      </div>
+    `).join('')
+    :'<div class="empty">No tienes misiones pendientes con fecha.</div>';
+}
   function render(){
     document.getElementById('activeCount').textContent=data.missions.filter(x=>!x.done).length;document.getElementById('projectCount').textContent=data.projects.length;document.getElementById('ideaCount').textContent=data.ideas.length;
     const taskHTML=data.missions.slice(0,5).map(m=>`<label class="task ${m.done?'done':''}"><input type="checkbox" ${m.done?'checked':''} onchange="toggleMission('${m.id}')"><span>${esc(m.text)}</span></label>`).join('');document.getElementById('homeTasks').innerHTML=taskHTML||'<div class="empty">Todavía no tienes misiones. Crea la primera.</div>';
@@ -154,6 +379,8 @@
     document.getElementById('projectList').innerHTML=data.projects.map(p=>`<div class="item"><div><b>${esc(p.text)}</b><p>Proyecto personal · En construcción</p></div><button class="delete" onclick="removeItem('projects','${p.id}')">Eliminar</button></div>`).join('')||'<div class="empty">Tu primer proyecto empieza aquí.</div>';
     document.getElementById('ideaList').innerHTML=data.ideas.map(i=>`<div class="item"><div>✧ ${esc(i.text)}</div><button class="delete" onclick="removeItem('ideas','${i.id}')">Eliminar</button></div>`).join('')||'<div class="empty">Guarda aquí tus ideas.</div>';
     const total=data.missions.length,done=data.missions.filter(x=>x.done).length;document.querySelector('.meter span').style.width=(total?Math.round(done/total*100):0)+'%';document.getElementById('sideProgress').textContent=total?`${done} de ${total} misiones completadas`:'Sistema en marcha';
+  
+  renderCalendar();
   }
   if(token&&currentUser){startApp();}else{setAuthMode('login');}
   if ('serviceWorker' in navigator) {
