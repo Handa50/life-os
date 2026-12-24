@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#10121c">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b14">
+  <meta name="theme-color" content="#10121c">
   <meta name="description" content="LIFE OS: tu espacio personal para ideas, misiones y proyectos.">
+
   <title>LIFE OS</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
     :root{color-scheme:dark;--bg:#080b14;--panel:#101625;--panel2:#151e30;--line:#253149;--text:#edf3ff;--muted:#91a0b9;--cyan:#62e6ff;--violet:#9b8cff;--green:#73e6b1}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#1d2850 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -156,7 +156,17 @@
     const total=data.missions.length,done=data.missions.filter(x=>x.done).length;document.querySelector('.meter span').style.width=(total?Math.round(done/total*100):0)+'%';document.getElementById('sideProgress').textContent=total?`${done} de ${total} misiones completadas`:'Sistema en marcha';
   }
   if(token&&currentUser){startApp();}else{setAuthMode('login');}
-  if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js');
+      console.log('LIFE OS: Service Worker registrado', registration.scope);
+    } catch (error) {
+      console.error('Error registrando Service Worker:', error);
+      alert('Error preparando LIFE OS: ' + error.message);
+    }
+  });
+}
 </script>
 </body>
 </html>
