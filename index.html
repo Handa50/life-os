@@ -617,7 +617,12 @@ document.getElementById('aiForm').addEventListener('submit', async (e) => {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-  message: message
+  message: message,
+  context: {
+    missions: data.missions,
+    projects: data.projects,
+    ideas: data.ideas
+  }
 })
       }
     );
