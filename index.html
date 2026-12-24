@@ -41,6 +41,90 @@ main{width:100%;max-width:1600px;margin:0 auto;padding:35px clamp(22px,4vw,62px)
 @media(max-width:390px){.nav button{font-size:9px}.nav .ico{font-size:16px}.top h1{font-size:26px}.hero h2{font-size:25px}.stats{gap:7px}.stat{padding:12px}.stat small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+  /* ===== LIFE OS: FUTURE INTERFACE ===== */
+
+:root{
+  --green:#65ffbd;
+  --line:rgba(125,245,255,.2);
+  --shadow:0 15px 60px #0009;
+}
+
+body{
+  background:#050914;
+  color:#eafaff;
+  background-image:
+    linear-gradient(rgba(3,8,20,.48),rgba(3,8,20,.88)),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+aside{
+  background:rgba(5,12,28,.78)!important;
+  backdrop-filter:blur(25px);
+  border-right:1px solid #65ffbd44!important;
+}
+
+.brand,.card,.stat,.hero,.ai-chat{
+  background:rgba(8,20,39,.76)!important;
+  backdrop-filter:blur(22px);
+  border:1px solid rgba(105,245,255,.24)!important;
+  box-shadow:0 0 25px #00eaff12,0 20px 60px #0008;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-radius:25px!important;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,#061629dd,#07172b55);
+  pointer-events:none;
+}
+
+.hero h2,.hero p{
+  position:relative;
+  z-index:1;
+}
+
+.stat{
+  border-radius:20px!important;
+}
+
+button{
+  transition:.25s ease;
+}
+
+button:hover{
+  filter:brightness(1.25);
+  box-shadow:0 0 22px #65ffbd55;
+}
+
+.nav button.active{
+  color:#65ffbd!important;
+  text-shadow:0 0 15px #65ffbd;
+}
+
+.ai-chat{
+  border-radius:24px!important;
+}
+
+.ai-header{
+  background:#10243dcc!important;
+}
+
+.ai-bubble{
+  border:1px solid #65ffbd33;
+}
+
+input{
+  color:white!important;
+}
   </style>
 </head>
 <body>
