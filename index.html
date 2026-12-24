@@ -576,6 +576,73 @@ function renderCalendar(){
     }
   });
 }
+const aiConversation = [];
+
+document.getElementById('aiForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const input = document.getElementById('aiInput');
+  const messages = document.getElementById('aiMessages');
+  const button = document.getElementById('aiSend');
+
+  const message = input.value.trim();
+  if (!message) return;
+
+  aiConversation.push({
+    role: 'user',
+    content: message
+  });
+
+  const userBubble = document.createElement('div');
+  userBubble.className = 'ai-message user';
+  userBubble.textContent = message;
+  messages.appendChild(userBubble);
+
+  input.value = '';
+  button.disabled = true;
+
+  const loading = document.createElement('div');
+  loading.className = 'ai-message assistant';
+  loading.textContent = 'LIFE OS AI está pensando...';
+  messages.appendChild(loading);
+
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const response = await fetch(
+      'https://small-resonance-9218.hugo-m1510.workers.dev',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          messages: aiConversation
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Error de conexión');
+    }
+
+    loading.textContent = result.response;
+
+    aiConversation.push({
+      role: 'assistant',
+      content: result.response
+    });
+
+  } catch (error) {
+    loading.textContent = 'No he podido conectar con la IA. Inténtalo de nuevo.';
+    console.error(error);
+  }
+
+  button.disabled = false;
+  messages.scrollTop = messages.scrollHeight;
+});
 </script>
 </body>
 </html>
