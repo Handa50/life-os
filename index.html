@@ -115,6 +115,144 @@
   .calendar-day{min-height:65px;padding:4px;font-size:11px}
   .calendar-day .day-mission{font-size:9px}
 }
+  /* LIFE OS AI */
+
+.ai-chat{
+  background:#101827;
+  border:1px solid #29364c;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:20px;
+  min-height:520px;
+  display:flex;
+  flex-direction:column;
+}
+
+.ai-header{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:20px;
+  border-bottom:1px solid #29364c;
+  background:#151f30;
+}
+
+.ai-avatar{
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  background:#244c40;
+  color:#53f29a;
+  border-radius:14px;
+  font-size:25px;
+}
+
+.ai-header h3{
+  margin:0;
+  font-size:16px;
+}
+
+.ai-header span{
+  color:#9ba9bd;
+  font-size:12px;
+}
+
+.ai-status{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#53f29a;
+  margin-left:auto;
+  box-shadow:0 0 12px #53f29a;
+}
+
+.ai-messages{
+  flex:1;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  min-height:320px;
+}
+
+.ai-message{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  max-width:85%;
+}
+
+.ai-message.user{
+  align-self:flex-end;
+  flex-direction:row-reverse;
+}
+
+.ai-message-avatar{
+  width:30px;
+  height:30px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:#244c40;
+  color:#53f29a;
+  border-radius:10px;
+}
+
+.ai-bubble{
+  background:#1b293d;
+  padding:13px 16px;
+  border-radius:5px 15px 15px 15px;
+  font-size:14px;
+  line-height:1.6;
+  color:#e7edf5;
+}
+
+.ai-message.user .ai-bubble{
+  background:#244c40;
+  border-radius:15px 5px 15px 15px;
+}
+
+.ai-input-area{
+  display:flex;
+  gap:10px;
+  padding:16px;
+  border-top:1px solid #29364c;
+}
+
+.ai-input-area input{
+  flex:1;
+  min-width:0;
+  background:#1b293d;
+  border:1px solid #34445c;
+  border-radius:12px;
+  padding:14px;
+  color:white;
+  outline:none;
+}
+
+.ai-input-area button{
+  width:48px;
+  border:0;
+  border-radius:12px;
+  background:#53f29a;
+  color:#101827;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.ai-footer{
+  text-align:center;
+  color:#74849a;
+  font-size:10px;
+  letter-spacing:2px;
+  padding:12px;
+}
+
+@media(max-width:600px){
+  .ai-chat{min-height:450px}
+  .ai-message{max-width:95%}
+}
   </style>
 </head>
 <body>
