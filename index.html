@@ -1579,6 +1579,141 @@ button{transition:all .22s ease}
   #ai .ai-bubble{font-size:12px!important;padding:11px 12px!important}
 }
 
+
+/* =========================================================
+   LIFE OS // ORBITAL NEXUS — REDISEÑO RADICAL
+   Capa visual global. No modifica estructura, IDs ni lógica.
+   ========================================================= */
+:root{
+ --bg:#050713;--surface:#0b1022;--surface2:#101a32;--surface3:#172744;
+ --line:rgba(117,220,255,.22);--text:#f4f8ff;--muted:#91a4c2;
+ --green:#77f7d4;--green2:#b8fff0;--cyan:#68dfff;
+ --shadow:0 25px 80px rgba(0,0,0,.48);
+}
+html{background:#050713}
+body{
+ background:
+  radial-gradient(ellipse at 82% 4%,rgba(55,102,255,.22),transparent 30%),
+  radial-gradient(ellipse at 15% 65%,rgba(0,238,209,.11),transparent 32%),
+  linear-gradient(135deg,#050713 0%,#091326 52%,#070b1b 100%)!important;
+ background-attachment:fixed!important;
+ color:#f4f8ff;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.38;
+ background-image:linear-gradient(rgba(103,218,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(103,218,255,.055) 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+.app{position:relative;z-index:1;grid-template-columns:286px minmax(0,1fr);background:transparent}
+aside{
+ background:rgba(5,10,26,.88)!important;border-right:1px solid rgba(104,223,255,.2)!important;
+ backdrop-filter:blur(30px) saturate(150%);padding:30px 20px 24px;
+ box-shadow:18px 0 70px #0005;
+}
+.brand{padding:10px 8px 26px;border-bottom:1px solid rgba(104,223,255,.17)}
+.logo{width:48px;height:48px;border-radius:15px!important;background:linear-gradient(135deg,#78ffe0,#6bdcff)!important;box-shadow:0 0 35px #67eaff55!important}
+.brand strong{font-size:19px;letter-spacing:3.5px}
+.brand small{color:#7ea4c3;letter-spacing:2.8px}
+.nav-label{color:#6686aa;font-size:9px;letter-spacing:3px}
+.nav{gap:10px}
+.nav button{
+ min-height:48px;padding:12px 14px;border:1px solid rgba(115,210,255,.08);
+ border-radius:14px;background:rgba(17,30,57,.48);color:#a9bad3;
+}
+.nav button:hover{transform:translateX(4px);background:rgba(48,95,142,.25);border-color:#69dfff66;color:white}
+.nav button.active{
+ color:#efffff!important;background:linear-gradient(105deg,rgba(30,132,153,.34),rgba(46,70,139,.28))!important;
+ border-color:#70eaff66!important;box-shadow:inset 3px 0 #72f5df,0 0 30px #4cdfff19!important;
+}
+.nav .ico{color:#75eaff;filter:drop-shadow(0 0 8px #63eaff88)}
+.side-bottom{background:linear-gradient(145deg,#122c49,#0b142b);border:1px solid #65dfff44;border-radius:18px}
+.meter{background:#1b2b4a}.meter span{background:linear-gradient(90deg,#6deaff,#77ffd2)}
+main{max-width:1800px;padding:38px clamp(24px,4vw,70px) 70px}
+.top{padding:4px 0 25px;margin-bottom:28px;border-bottom:1px solid rgba(110,220,255,.2)}
+.eyebrow{color:#7ceaff;letter-spacing:3.5px;text-shadow:0 0 18px #65eaff77}
+.top h1{font-size:clamp(32px,4vw,48px);letter-spacing:-2px}
+.date{color:#8fa9c8}
+.avatar{border-radius:15px;color:#a6ffed;background:linear-gradient(145deg,#153b59,#171b42);border:1px solid #72eaff88;box-shadow:0 0 25px #63eaff24}
+.logout{background:#101b34;border:1px solid #6bdfff44;color:#d9f4ff;border-radius:12px}
+.hero{
+ min-height:350px;padding:clamp(30px,4vw,58px);border-radius:28px!important;
+ border:1px solid #70eaff66!important;
+ background:
+  linear-gradient(100deg,rgba(4,10,27,.97),rgba(6,18,42,.78) 55%,rgba(5,15,37,.22)),
+  radial-gradient(circle at 78% 45%,#235b9b88,transparent 36%),
+  url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=85") center/cover!important;
+ box-shadow:0 30px 90px #0008,inset 0 0 80px #58dfff18!important;
+}
+.hero:before{inset:0!important;width:auto!important;height:auto!important;right:0!important;top:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,#050b20aa,transparent)!important;box-shadow:none!important}
+.hero:after{content:"◉"!important;right:8%!important;top:2%!important;font-size:clamp(170px,23vw,310px)!important;font-weight:200!important;color:#7cecff!important;opacity:.13!important;text-shadow:0 0 70px #68dfff}
+.hero>*{position:relative;z-index:1}
+.hero h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02;max-width:760px;letter-spacing:-2.5px}
+.hero p{font-size:16px;color:#c0d5ed;max-width:610px}
+.primary{background:linear-gradient(110deg,#83ffdc,#69dfff)!important;border:1px solid #d2fff5!important;color:#061722!important;border-radius:13px!important;box-shadow:0 0 30px #64eaff3d!important}
+.stats{gap:17px;margin:22px 0}
+.stat,.card,.ai-chat{
+ background:linear-gradient(145deg,rgba(15,29,57,.94),rgba(7,14,34,.96))!important;
+ border:1px solid rgba(109,220,255,.25)!important;border-radius:22px!important;
+ box-shadow:0 22px 55px #0005,inset 0 1px #ffffff0d!important;
+ backdrop-filter:blur(24px) saturate(140%);
+}
+.stat{min-height:145px;padding:23px;position:relative}
+.stat:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#68eaffaa,#7affd8,transparent);opacity:.7}
+.stat strong{font-size:40px;color:#f4fcff;text-shadow:0 0 25px #6beaff35}
+.stat small{color:#a5bad4}.stat em{color:#7bffdc}
+.content-grid{gap:20px}
+.card{padding:25px}
+.card h3,.section-head h3{font-size:18px;letter-spacing:-.3px}
+.task,.idea,.calendar-day{background:rgba(17,37,68,.76);border:1px solid #70dfff25;border-radius:14px}
+.task{padding:15px}
+.item{background:linear-gradient(110deg,rgba(18,43,75,.94),rgba(9,22,47,.94));border:1px solid #70dfff2e;border-radius:16px;padding:18px}
+.item:hover{border-color:#73eaff88;box-shadow:0 0 25px #63eaff17}
+.tag{background:#65ffd410;color:#9bffe7;border-color:#65ffd477}
+.form input,.form textarea,.auth-card input{
+ background:rgba(4,12,29,.92)!important;border:1px solid #68dfff44!important;border-radius:13px!important;
+}
+.form input:focus,.form textarea:focus,.auth-card input:focus{border-color:#73f4e0!important;box-shadow:0 0 0 3px #68eaff20,0 0 25px #68eaff18!important}
+.calendar-day.today{border-color:#7affdb;box-shadow:0 0 22px #73ffdc35}
+.calendar-header button{background:#142747;border-color:#69dfff55}
+.ai-chat{border-radius:25px!important;min-height:600px}
+.ai-header{background:linear-gradient(100deg,#12395a,#172044)!important;padding:23px;border-bottom:1px solid #70eaff33}
+.ai-avatar,.ai-message-avatar{background:linear-gradient(145deg,#164e67,#28356a);color:#aaffed;box-shadow:0 0 25px #63eaff35}
+.ai-bubble{background:linear-gradient(145deg,#172e50,#101e3b);border:1px solid #70dfff38;border-radius:5px 18px 18px 18px}
+.ai-message.user .ai-bubble{background:linear-gradient(120deg,#145b64,#24457a);border-color:#7bffe077;border-radius:18px 5px 18px 18px}
+.ai-input-area{padding:18px;background:rgba(5,13,31,.88);border-top:1px solid #70dfff33}
+.ai-input-area input{background:#080f25!important;border:1px solid #70dfff55!important;border-radius:14px!important;padding:16px}
+.ai-input-area button{background:linear-gradient(135deg,#80ffdb,#69dfff)!important;color:#061522!important;border-radius:14px!important}
+.auth-overlay{background:radial-gradient(ellipse at 50% 10%,#245c9b66,transparent 42%),rgba(3,7,20,.91)!important;backdrop-filter:blur(14px)}
+.auth-card{background:linear-gradient(145deg,rgba(16,35,67,.98),rgba(6,13,32,.98));border:1px solid #70eaff77;border-radius:28px;box-shadow:0 35px 120px #000c,0 0 65px #63eaff1c}
+button{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+button:hover{filter:brightness(1.12)}
+@media(max-width:1000px){.app{grid-template-columns:235px minmax(0,1fr)}main{padding:28px 22px 60px}}
+@media(max-width:850px){
+ .app{grid-template-columns:1fr}
+ aside{background:rgba(5,10,26,.96)!important;border-top:1px solid #70dfff55!important}
+ main{padding:22px 16px 110px}
+ .top{padding-bottom:17px}
+}
+@media(max-width:600px){
+ .hero{min-height:285px;padding:26px 21px}
+ .hero h2{font-size:31px;letter-spacing:-1.3px}
+ .hero:after{right:-12px!important;top:45px!important;font-size:160px!important}
+ .stats{gap:9px}
+ .stat{min-height:112px;padding:15px;border-radius:17px!important}
+ .stat strong{font-size:29px}
+ .card{padding:18px}
+ .ai-chat{min-height:470px}
+ .ai-header{padding:16px}
+ .ai-messages{padding:16px}
+ .ai-message{max-width:96%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stat,.card,.hero,.ai-chat{animation:orbitalIn .55s ease both}
+ .stat:nth-child(2){animation-delay:.06s}.stat:nth-child(3){animation-delay:.12s}
+}
+@keyframes orbitalIn{from{opacity:.55;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+
 </style>
 </head>
 <body>
