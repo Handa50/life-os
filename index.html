@@ -802,6 +802,88 @@ button{transition:all .22s ease}
 .profile-layout{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.25fr);gap:18px;margin-top:22px;align-items:start}.profile-photo-card{text-align:center;padding:30px 20px}.profile-photo{width:142px;height:142px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 30% 20%,#3c7d79,#142536 65%);border:2px solid #63f5a8aa;box-shadow:0 0 35px #63f5a822;font-size:52px;color:#dffff0;background-size:cover;background-position:center}.profile-photo.has-image{color:transparent}.profile-upload{display:inline-flex;margin-top:12px;padding:11px 16px;border:1px solid #63f5a877;border-radius:12px;color:var(--green);cursor:pointer}.profile-remove{display:block;margin:12px auto 0;background:transparent;border:0;color:#9aabb5;font-size:12px;cursor:pointer}.profile-fields{display:grid;gap:10px}.profile-fields label{font-size:12px;color:#a8bec1;margin-top:5px}.profile-fields input,.profile-fields textarea{width:100%;padding:13px 14px;border:1px solid #304752;border-radius:12px;background:#0a141e;color:#eef8f3;font:inherit;outline:none}.profile-fields textarea{resize:vertical}.profile-fields input:focus,.profile-fields textarea:focus{border-color:var(--green)}.profile-count{font-size:11px;color:var(--muted);text-align:right;margin-top:-7px}.profile-message{font-size:12px;color:var(--green);min-height:16px;margin:0}.user-tools .avatar{border:1px solid #63f5a877;cursor:pointer;background-size:cover;background-position:center;overflow:hidden}
 @media(max-width:650px){.profile-layout{grid-template-columns:1fr}.profile-photo-card{padding:24px 16px}}
 
+
+
+/* =========================================================
+   LIFE OS // MOBILE REBUILD
+   Diseño específico para móviles; conserva toda la lógica.
+   ========================================================= */
+@media (max-width: 850px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{background-attachment:scroll}
+  .app{display:block;width:100%;min-height:100vh;overflow-x:clip}
+  aside{box-sizing:border-box}
+  main{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:22px 18px calc(112px + env(safe-area-inset-bottom))}
+  .view{width:100%;min-width:0}
+  .top{align-items:flex-start;gap:12px;margin-bottom:22px;min-width:0}
+  .top>div:first-child{min-width:0;flex:1}
+  .top h1{font-size:clamp(25px,6vw,34px);overflow-wrap:anywhere}
+  .user-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;max-width:48%;min-width:0}
+  .user-tools .sub{display:none}
+  .logout{padding:9px 10px;font-size:11px}
+  .user-tools .avatar{width:39px;height:39px;flex:0 0 39px}
+  .hero{min-height:0;padding:25px 21px;border-radius:21px}
+  .hero h2{font-size:clamp(27px,7vw,36px);line-height:1.08;overflow-wrap:anywhere}
+  .hero p{font-size:14px;line-height:1.55}
+  .hero:after{right:1%;top:32px;font-size:145px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat{min-width:0;padding:14px;min-height:108px}
+  .stat strong{font-size:28px}
+  .stat:last-child{grid-column:1/-1}
+  .content-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  .card{box-sizing:border-box;width:100%;min-width:0;padding:17px;border-radius:17px}
+  .section-head{flex-wrap:wrap;gap:8px}
+  .form{flex-direction:column;align-items:stretch;width:100%;min-width:0}
+  .form input,.form textarea,.form button{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+  .calendar-header{flex-wrap:wrap}
+  .calendar-header h2{font-size:17px}
+  .calendar-grid{gap:3px}
+  .calendar-day{min-height:59px;padding:5px 3px;border-radius:8px;font-size:11px}
+  .calendar-day .day-mission{font-size:9px;overflow-wrap:anywhere}
+  .calendar-weekday{font-size:10px;padding:5px 0}
+  .ai-chat{min-height:62vh;min-height:62dvh;border-radius:17px}
+  .ai-header{padding:14px;gap:10px}
+  .ai-messages{padding:14px;min-height:240px;gap:13px}
+  .ai-message{max-width:94%;min-width:0}
+  .ai-bubble{font-size:13px;padding:11px 12px;overflow-wrap:anywhere}
+  .ai-input-area{padding:11px;gap:8px}
+  .ai-input-area input{font-size:16px;padding:12px;min-width:0}
+  .ai-input-area button{flex:0 0 44px;width:44px}
+  .profile-layout{grid-template-columns:minmax(0,1fr);gap:13px}
+  .profile-photo-card{padding:22px 15px}
+  .profile-fields{min-width:0}
+  .profile-fields input,.profile-fields textarea{box-sizing:border-box;width:100%;min-width:0;font-size:16px}
+  aside{
+    height:calc(72px + env(safe-area-inset-bottom));
+    padding:6px 5px calc(6px + env(safe-area-inset-bottom));
+    overflow:hidden;
+  }
+  .nav{display:flex;align-items:stretch;justify-content:flex-start;gap:4px;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{display:flex;flex:1 0 58px;min-width:58px;max-width:88px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;font-size:10px;line-height:1.1;white-space:nowrap;border-radius:10px;text-align:center}
+  .nav .ico{width:auto;font-size:18px;line-height:1.1}
+  .nav button.active{box-shadow:inset 0 -2px var(--cyan),0 0 14px #63eaff18}
+}
+@media (max-width: 420px){
+  main{padding-left:13px;padding-right:13px}
+  .top{gap:8px}
+  .top h1{font-size:25px;letter-spacing:-.8px}
+  .eyebrow{font-size:9px;letter-spacing:1.7px}
+  .logout{font-size:10px;padding:8px}
+  .hero{padding:22px 17px}
+  .hero h2{font-size:27px}
+  .stat{padding:12px}
+  .stat small{font-size:11px}
+  .card{padding:15px}
+  .profile-photo{width:120px;height:120px}
+}
+@media (max-width: 360px){
+  .nav button{flex-basis:54px;min-width:54px;font-size:9px}
+  .nav .ico{font-size:16px}
+  .user-tools{max-width:45%}
+  .logout{padding:7px;font-size:9px}
+}
+
 </style>
 </head>
 <body>
