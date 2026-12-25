@@ -1145,7 +1145,7 @@ button{transition:all .22s ease}
   async function createRecord(type,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records',{method:'POST',body:JSON.stringify({...fields,user:currentUser.id})});await loadAll();}
   async function updateRecord(type,id,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'PATCH',body:JSON.stringify(fields)});await loadAll();}
   async function deleteRecord(type,id){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'DELETE'});await loadAll();}
-  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='grid';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';refreshProfileUI();try{await loadAll();}catch(err){console.error(err);document.getElementById('appShell').style.display='grid';document.getElementById('authOverlay').style.display='none';alert('Sesión iniciada, pero no se pudieron cargar los datos.\n\n'+err.message);}}
+  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';refreshProfileUI();try{await loadAll();}catch(err){console.error(err);document.getElementById('appShell').style.display='';document.getElementById('authOverlay').style.display='none';alert('Sesión iniciada, pero no se pudieron cargar los datos.\n\n'+err.message);}}
   function avatarFileUrl(user){
     if(!user||!user.avatar)return '';
     return PB_URL+'/api/files/'+encodeURIComponent(AUTH_COLLECTION)+'/'+encodeURIComponent(user.id)+'/'+encodeURIComponent(user.avatar);
