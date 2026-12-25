@@ -1469,6 +1469,116 @@ button{transition:all .22s ease}
     font-size: 12px !important;
   }
 }
+
+/* =====================================================
+   LIFE OS AI — REDISEÑO FUTURISTA COMPLETO (DESKTOP + MÓVIL)
+   Solo cambia la apariencia del chat. No modifica su lógica.
+===================================================== */
+#ai .ai-chat{
+  position:relative!important; isolation:isolate!important;
+  width:100%!important; min-width:0!important;
+  min-height:650px!important; height:min(76vh,820px)!important;
+  margin:26px 0 0!important; display:flex!important; flex-direction:column!important;
+  overflow:hidden!important; border:1px solid rgba(112,224,255,.25)!important;
+  border-radius:28px!important;
+  background:radial-gradient(ellipse at 12% 0%,rgba(48,117,185,.24),transparent 42%),
+             radial-gradient(ellipse at 100% 100%,rgba(120,72,210,.17),transparent 45%),
+             linear-gradient(145deg,#0b1425 0%,#101b31 52%,#0a1222 100%)!important;
+  box-shadow:0 25px 80px rgba(0,0,0,.38),0 0 45px rgba(67,155,255,.09),inset 0 1px rgba(255,255,255,.06)!important;
+}
+#ai .ai-chat:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(120,180,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.08) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 75%);
+}
+#ai .ai-header{
+  position:relative!important;display:flex!important;align-items:center!important;gap:16px!important;
+  min-height:100px!important;padding:23px 27px!important;
+  border:0!important;border-bottom:1px solid rgba(137,190,255,.16)!important;
+  background:linear-gradient(110deg,rgba(30,57,91,.88),rgba(22,34,61,.72))!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.15)!important;backdrop-filter:blur(18px)!important;
+}
+#ai .ai-avatar{
+  width:56px!important;height:56px!important;flex:0 0 56px!important;display:grid!important;place-items:center!important;
+  border-radius:19px!important;font-size:30px!important;color:#d9f7ff!important;
+  background:linear-gradient(145deg,#36bde8,#6568ed 58%,#9c69ed)!important;
+  border:1px solid rgba(255,255,255,.35)!important;
+  box-shadow:0 0 28px rgba(75,173,255,.35),inset 0 1px rgba(255,255,255,.45)!important;
+}
+#ai .ai-header h3{margin:0 0 6px!important;color:#f1f7ff!important;font-size:17px!important;font-weight:750!important;letter-spacing:.2px!important}
+#ai .ai-header span{color:#9eafca!important;font-size:12px!important;letter-spacing:.4px!important}
+#ai .ai-status{width:11px!important;height:11px!important;flex:0 0 11px!important;margin-left:auto!important;background:#55f2bd!important;border-radius:50%!important;box-shadow:0 0 0 5px rgba(85,242,189,.1),0 0 18px #55f2bd!important;animation:lifeAiPulse 2s infinite!important}
+@keyframes lifeAiPulse{50%{box-shadow:0 0 0 9px rgba(85,242,189,0),0 0 23px #55f2bd}}
+#ai .ai-messages{
+  position:relative!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+  display:flex!important;flex-direction:column!important;gap:22px!important;
+  padding:30px clamp(16px,4vw,42px)!important;scroll-behavior:smooth!important;
+}
+#ai .ai-messages::-webkit-scrollbar{width:7px}
+#ai .ai-messages::-webkit-scrollbar-thumb{background:rgba(127,168,220,.28);border-radius:20px}
+#ai .ai-message{display:flex!important;align-items:flex-end!important;gap:12px!important;max-width:min(82%,760px)!important;animation:lifeAiAppear .28s ease both}
+@keyframes lifeAiAppear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#ai .ai-message.assistant{align-self:flex-start!important}
+#ai .ai-message.user{align-self:flex-end!important;flex-direction:row-reverse!important}
+#ai .ai-message-avatar{width:36px!important;height:36px!important;flex:0 0 36px!important;display:grid!important;place-items:center!important;border-radius:13px!important;color:#e5f7ff!important;background:linear-gradient(145deg,#287cae,#6659bd)!important;box-shadow:0 5px 18px rgba(40,124,174,.22)!important}
+#ai .ai-message.user .ai-message-avatar{background:linear-gradient(145deg,#168d9c,#386bd0)!important}
+#ai .ai-bubble{
+  max-width:100%!important;padding:16px 19px!important;border-radius:20px 20px 20px 6px!important;
+  color:#e7f0ff!important;font-size:14px!important;line-height:1.75!important;
+  background:linear-gradient(145deg,rgba(37,57,87,.94),rgba(25,39,65,.94))!important;
+  border:1px solid rgba(143,184,239,.16)!important;box-shadow:0 10px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035)!important;
+  overflow-wrap:anywhere!important;
+}
+#ai .ai-message.user .ai-bubble{
+  color:#f5fbff!important;border:1px solid rgba(89,201,255,.28)!important;
+  border-radius:20px 20px 6px 20px!important;
+  background:linear-gradient(135deg,#176c88,#3659a7 65%,#594b9d)!important;
+  box-shadow:0 10px 28px rgba(37,116,194,.2)!important;
+}
+#ai .ai-input-area{
+  position:relative!important;display:flex!important;align-items:center!important;gap:12px!important;
+  margin:0 22px 14px!important;padding:12px!important;border:1px solid rgba(123,181,244,.23)!important;
+  border-radius:21px!important;background:rgba(8,17,34,.82)!important;
+  box-shadow:0 12px 35px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04)!important;
+  backdrop-filter:blur(18px)!important;
+}
+#ai .ai-input-area input{
+  flex:1 1 auto!important;width:0!important;min-width:0!important;height:50px!important;
+  padding:0 15px!important;border:0!important;outline:0!important;border-radius:14px!important;
+  color:#f0f6ff!important;background:transparent!important;font-size:14px!important;box-shadow:none!important;
+}
+#ai .ai-input-area input::placeholder{color:#7f91ae!important}
+#ai .ai-input-area input:focus{border:0!important;box-shadow:none!important}
+#ai .ai-input-area button{
+  width:52px!important;height:50px!important;flex:0 0 52px!important;display:grid!important;place-items:center!important;
+  border:0!important;border-radius:15px!important;color:#071526!important;font-size:24px!important;font-weight:800!important;
+  background:linear-gradient(135deg,#68e5f4,#7d9cff 60%,#b58aff)!important;
+  box-shadow:0 5px 22px rgba(88,174,255,.3)!important;transition:transform .18s,filter .18s!important;
+}
+#ai .ai-input-area button:hover{transform:translateY(-2px) scale(1.04)!important;filter:brightness(1.1)!important}
+#ai .ai-footer{padding:9px 12px 14px!important;color:#7084a5!important;font-size:9px!important;letter-spacing:2.4px!important}
+@media(max-width:850px){
+  #ai .ai-chat{height:calc(100dvh - 245px)!important;min-height:430px!important;max-height:760px!important;margin-top:16px!important;border-radius:23px!important}
+  #ai .ai-header{min-height:82px!important;padding:15px 16px!important;gap:12px!important}
+  #ai .ai-avatar{width:47px!important;height:47px!important;flex-basis:47px!important;border-radius:16px!important;font-size:25px!important}
+  #ai .ai-header h3{font-size:15px!important}
+  #ai .ai-messages{padding:20px 13px!important;gap:17px!important}
+  #ai .ai-message{max-width:92%!important;gap:8px!important}
+  #ai .ai-message-avatar{width:29px!important;height:29px!important;flex-basis:29px!important;border-radius:10px!important;font-size:13px!important}
+  #ai .ai-bubble{padding:12px 14px!important;font-size:13px!important;line-height:1.65!important;border-radius:17px 17px 17px 5px!important}
+  #ai .ai-message.user .ai-bubble{border-radius:17px 17px 5px 17px!important}
+  #ai .ai-input-area{margin:0 10px 9px!important;padding:8px!important;gap:7px!important;border-radius:17px!important}
+  #ai .ai-input-area input{height:45px!important;padding:0 10px!important;font-size:13px!important}
+  #ai .ai-input-area button{width:45px!important;height:45px!important;flex-basis:45px!important;border-radius:13px!important}
+  #ai .ai-footer{font-size:8px!important;letter-spacing:1.7px!important;padding:7px 8px 10px!important}
+}
+@media(max-width:380px){
+  #ai .ai-chat{height:calc(100dvh - 225px)!important;min-height:390px!important}
+  #ai .ai-messages{padding:15px 9px!important}
+  #ai .ai-message{max-width:96%!important}
+  #ai .ai-bubble{font-size:12px!important;padding:11px 12px!important}
+}
+
 </style>
 </head>
 <body>
