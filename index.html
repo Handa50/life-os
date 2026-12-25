@@ -946,6 +946,318 @@ button{transition:all .22s ease}
   }
 }
     
+/* =========================================
+   LIFE OS — MOBILE EXPERIENCE 2027
+   Diseño independiente para móviles
+========================================= */
+
+@media screen and (max-width: 850px) {
+
+  :root {
+    --mobile-bg: #080d19;
+    --mobile-panel: #111b2d;
+    --mobile-border: rgba(99,234,255,.16);
+    --mobile-cyan: #63eaff;
+    --mobile-purple: #a78bfa;
+  }
+
+  html, body {
+    background: var(--mobile-bg) !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 10% 0%, #15345a 0%, transparent 42%),
+      radial-gradient(ellipse at 100% 45%, #24194a 0%, transparent 35%),
+      #080d19 !important;
+  }
+
+  /* Estructura principal */
+
+  #appShell {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 100vh;
+    background: transparent !important;
+    overflow-x: hidden !important;
+  }
+
+  #appShell main {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 22px 17px 125px !important;
+  }
+
+  /* Cabecera */
+
+  #appShell header.top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 5px 0 23px;
+    border: 0 !important;
+  }
+
+  #appShell header.top h1 {
+    font-size: clamp(29px, 8vw, 39px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin: 8px 0;
+  }
+
+  #appShell .user-tools {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+  }
+
+  #appShell .logout {
+    border-radius: 12px;
+  }
+
+  /* Navegación inferior */
+
+  #appShell aside {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 76px;
+    padding: 9px 7px calc(9px + env(safe-area-inset-bottom)) !important;
+    display: block !important;
+    background: rgba(8,13,25,.94) !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(99,234,255,.25) !important;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    z-index: 9999 !important;
+    box-shadow: 0 -12px 35px rgba(0,0,0,.35);
+  }
+
+  #appShell aside .brand,
+  #appShell aside .nav-label,
+  #appShell aside .side-bottom {
+    display: none !important;
+  }
+
+  #appShell .nav {
+    display: flex !important;
+    justify-content: space-around;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  #appShell .nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 53px;
+    padding: 6px 2px !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 0 !important;
+    border-radius: 13px !important;
+    background: transparent !important;
+    color: #8292ad !important;
+    font-size: 9px !important;
+    white-space: nowrap;
+  }
+
+  #appShell .nav button.active {
+    color: var(--mobile-cyan) !important;
+    background: rgba(99,234,255,.12) !important;
+    box-shadow: inset 0 0 0 1px rgba(99,234,255,.2);
+  }
+
+  #appShell .nav .ico {
+    font-size: 21px !important;
+  }
+
+  /* Paneles y tarjetas */
+
+  #appShell .hero {
+    min-height: 0 !important;
+    padding: 27px 22px !important;
+    margin-bottom: 22px;
+    border-radius: 25px !important;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(99,234,255,.22), transparent 45%),
+      linear-gradient(135deg, #172d4a, #17162f 75%) !important;
+    border: 1px solid rgba(99,234,255,.28) !important;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+    overflow: hidden;
+  }
+
+  #appShell .hero h2 {
+    font-size: 29px !important;
+    line-height: 1.12;
+    letter-spacing: -1px;
+  }
+
+  #appShell .hero p {
+    line-height: 1.6;
+  }
+
+  #appShell .card,
+  #appShell .stat,
+  #appShell .ai-chat {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-radius: 20px !important;
+    background: linear-gradient(145deg, #142238, #101a2b) !important;
+    border: 1px solid var(--mobile-border) !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.16);
+  }
+
+  #appShell .card {
+    padding: 19px !important;
+  }
+
+  #appShell .stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    gap: 11px !important;
+  }
+
+  #appShell .stat {
+    padding: 16px !important;
+  }
+
+  #appShell .stat:last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  #appShell .content-grid,
+  #appShell .profile-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 14px !important;
+  }
+
+  /* Títulos */
+
+  #appShell .view > h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+    margin-top: 8px;
+  }
+
+  #appShell .eyebrow {
+    letter-spacing: 2px;
+    font-size: 10px;
+  }
+
+  /* Formularios */
+
+  #appShell input,
+  #appShell textarea,
+  #appShell select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border-radius: 13px !important;
+    padding: 13px !important;
+    background: #0b1424 !important;
+    border: 1px solid rgba(99,234,255,.2) !important;
+    color: white !important;
+    font-size: 16px !important;
+  }
+
+  #appShell button.primary,
+  #appShell .profile-upload {
+    min-height: 46px;
+    border-radius: 13px !important;
+  }
+
+  /* Perfil */
+
+  #appShell .profile-photo-card {
+    text-align: center;
+  }
+
+  #appShell .profile-photo {
+    margin: 0 auto 15px;
+  }
+
+  /* Inteligencia artificial */
+
+  #appShell .ai-chat {
+    min-height: 400px;
+    overflow: hidden;
+  }
+
+  #appShell .ai-input-area {
+    gap: 8px;
+    padding: 10px !important;
+  }
+
+  #appShell .ai-input-area input {
+    min-width: 0;
+  }
+
+  #appShell .ai-input-area button {
+    flex-shrink: 0;
+  }
+
+  /* Evitar desbordamientos */
+
+  #appShell * {
+    max-width: 100%;
+  }
+
+  #appShell img {
+    height: auto;
+  }
+
+  #appShell .view {
+    min-width: 0;
+    animation: mobileAppear .3s ease;
+  }
+
+  @keyframes mobileAppear {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Móviles pequeños */
+
+@media screen and (max-width: 380px) {
+  #appShell main {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  #appShell .hero h2 {
+    font-size: 25px !important;
+  }
+
+  #appShell .nav button {
+    font-size: 8px !important;
+  }
+}
 </style>
 </head>
 <body>
