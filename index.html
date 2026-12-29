@@ -1808,10 +1808,14 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
   const friendsCollection='/api/collections/lifeos_friends/records';
   const socialStatus=t=>{document.getElementById('socialStatus').textContent=t||'';const mini=document.getElementById('socialSearchStatus');if(mini)mini.textContent=t||'';};
   const pbFilter=value=>encodeURIComponent(value);
+  const relationId=value=>typeof value==='object'&&value!==null?(value.id||''):String(value||'');
   async function socialProfile(userId){
+    userId=relationId(userId);
     const f=pbFilter('user = '+JSON.stringify(userId));
     const r=await api('/api/collections/lifeos_public_profiles/records?filter='+f+'&perPage=1');
-    return r.items?.[0]||{user:userId,username:'Usuario'};
+    const profile=r.items?.[0]||{user:userId,username:'Usuario'};
+    profile.user=relationId(profile.user)||userId;
+    return profile;
   }
   function socialPersonButton(userId,label,sub='',extra=''){
     // Los botones de acción deben ser hermanos, nunca estar anidados dentro del botón de perfil.
@@ -1837,7 +1841,7 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
       api(requestCollection+'?filter='+pbFilter('from_user = '+me+' && status = "pending"')+'&perPage=200&sort=-created'),
       api(requestCollection+'?filter='+pbFilter('to_user = '+me+' && status = "accepted"')+'&perPage=200&sort=-created')
     ]);
-    socialFriends=fr.items||[];socialIncoming=inc.items||[];socialOutgoing=out.items||[];
+    socialFriends=(fr.items||[]).map(f=>({...f,user1:relationId(f.user1),user2:relationId(f.user2)}));socialIncoming=(inc.items||[]).map(x=>({...x,from_user:relationId(x.from_user),to_user:relationId(x.to_user)}));socialOutgoing=(out.items||[]).map(x=>({...x,from_user:relationId(x.from_user),to_user:relationId(x.to_user)}));
     // Recupera solicitudes aceptadas cuyo registro de amistad no llegó a crearse.
     for(const req of (accepted.items||[])){
       const exists=socialFriends.some(f=>(f.user1===currentUser.id&&f.user2===req.from_user)||(f.user2===currentUser.id&&f.user1===req.from_user));
@@ -1852,7 +1856,7 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     }
     const friendIds=[...new Set(socialFriends.map(f=>f.user1===currentUser.id?f.user2:f.user1).filter(Boolean))];
     const friendProfiles=await Promise.all(friendIds.map(socialProfile));
-    document.getElementById('socialFriendsList').innerHTML=friendProfiles.length?friendProfiles.map(u=>socialPersonButton(u.user,u.display_name||u.username,'@'+(u.username||''),`<button class="social-remove" data-remove-friend="${esc(socialFriends.find(f=>f.user1===u.user||f.user2===u.user)?.id||'')}">Quitar</button>`)).join(''):'<div class="empty">Todavía no tienes amigos.</div>';
+    document.getElementById('socialFriendsList').innerHTML=friendProfiles.length?friendProfiles.map(u=>socialPersonButton(u.user,u.display_name||u.username,'@'+(u.username||'')+' · Pulsa para abrir el chat',`<button class="social-remove" data-remove-friend="${esc(socialFriends.find(f=>f.user1===u.user||f.user2===u.user)?.id||'')}">Quitar</button>`)).join(''):'<div class="empty">Todavía no tienes amigos.</div>'; 
     const incomingProfiles=await Promise.all(socialIncoming.map(x=>socialProfile(x.from_user)));
     document.getElementById('socialIncomingRequests').innerHTML=socialIncoming.length?socialIncoming.map((x,i)=>socialPersonButton(x.from_user,incomingProfiles[i].display_name||incomingProfiles[i].username,'@'+(incomingProfiles[i].username||''),`<button class="primary social-action" data-accept-request="${esc(x.id)}">Aceptar</button> <button class="social-remove" data-reject-request="${esc(x.id)}">Rechazar</button>`)).join(''):'<div class="empty">No tienes solicitudes.</div>';
     const outgoingProfiles=await Promise.all(socialOutgoing.map(x=>socialProfile(x.to_user)));
@@ -1877,13 +1881,15 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     socialStatus('¡Ahora sois amigos! Ya podéis hablar.');await loadSocialNetwork();
   }
   async function openSocialChat(userId){
-    const friendship=socialFriends.find(f=>(f.user1===currentUser.id&&f.user2===userId)||(f.user2===currentUser.id&&f.user1===userId));
+    userId=relationId(userId);
+    const friendship=socialFriends.find(f=>(relationId(f.user1)===currentUser.id&&relationId(f.user2)===userId)||(relationId(f.user2)===currentUser.id&&relationId(f.user1)===userId));
     if(!friendship){socialStatus('Solo puedes escribir a tus amigos. Envía una solicitud y espera a que la acepten.');return;}
     try{const profile=await socialProfile(userId);socialTarget={id:userId,label:profile.display_name||profile.username||'Amigo'};
       document.getElementById('socialChatName').textContent=socialTarget.label;
       document.getElementById('socialChatHint').textContent='@'+(profile.username||'')+' · Amigo';
       document.getElementById('socialMessageInput').disabled=false;document.getElementById('socialSendButton').disabled=false;
-      await renderSocialChat();document.querySelectorAll('[data-social-user]').forEach(b=>b.classList.toggle('selected',b.dataset.socialUser===userId));socialStatus('');
+      await renderSocialChat();document.querySelectorAll('[data-social-user]').forEach(b=>b.classList.toggle('selected',relationId(b.dataset.socialUser)===userId));socialStatus('');
+      document.querySelector('.social-chat-card')?.scrollIntoView({behavior:'smooth',block:'nearest'});
     }catch(err){socialStatus('No se pudo abrir el chat: '+err.message);}
   }
   async function renderSocialChat(){
