@@ -1814,7 +1814,8 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     return r.items?.[0]||{user:userId,username:'Usuario'};
   }
   function socialPersonButton(userId,label,sub='',extra=''){
-    return `<div class="social-person-row"><button type="button" class="social-person ${socialTarget?.id===userId?'selected':''}" data-social-user="${esc(userId)}"><strong>${esc(label||'Usuario')}</strong><small>${esc(sub||'')}</small></button>${extra}</div>`;
+    // Los botones de acción deben ser hermanos, nunca estar anidados dentro del botón de perfil.
+    return `<div class="social-person-row"><button type="button" class="social-person ${socialTarget?.id===userId?'selected':''}" data-social-user="${esc(userId)}"><strong>${esc(label||'Usuario')}</strong><small>${esc(sub||'')}</small></button><div class="social-person-actions">${extra}</div></div>`;
   }
   async function searchSocialUsers(term){
     const q=pbFilter('username ~ '+JSON.stringify(term));
@@ -1824,7 +1825,7 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     host.innerHTML=users.length?users.map(u=>{
       const already=socialFriends.some(f=>f.user1===u.user||f.user2===u.user);
       const pending=socialOutgoing.some(x=>x.to_user===u.user);
-      const action=already?'<span class="social-tag">Amigo</span>':pending?'<span class="social-tag">Pendiente</span>':`<button class="primary social-action" data-send-request="${esc(u.user)}">Añadir</button>`;
+      const action=already?'<span class="social-tag">Amigo</span>':pending?'<span class="social-tag">Pendiente</span>':`<button type="button" class="primary social-action" data-send-request="${esc(u.user)}">Añadir</button>`;
       return socialPersonButton(u.user,u.display_name||u.username,'@'+(u.username||''),action);
     }).join(''):'<div class="empty">No se encontraron cuentas.</div>';
   }
