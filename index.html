@@ -1491,6 +1491,19 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
 @media(max-width:850px){.app{display:block!important;padding:10px!important}#appShell aside,.app aside{position:fixed!important;z-index:100!important;left:10px!important;right:10px!important;bottom:10px!important;top:auto!important;width:auto!important;height:auto!important;border-radius:20px!important;padding:8px!important}.nav{display:flex!important;overflow-x:auto!important;gap:5px!important}.nav button,.nav a{flex:1 0 auto!important;min-width:48px!important;padding:11px 9px!important;justify-content:center!important}.side-bottom,.nav-label{display:none!important}main{padding:8px 5px 100px!important}.top{padding:8px 3px 16px!important;margin-bottom:18px!important}.hero{min-height:230px!important;border-radius:23px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.content-grid{grid-template-columns:1fr!important}.card{padding:17px!important}.ai-chat{min-height:65vh!important}.ai-messages{min-height:40vh!important}}
 @media(max-width:480px){body{font-size:14px}.app{padding:8px!important}.hero{padding:25px 20px!important}.hero h2{font-size:36px!important}.stats{gap:9px!important}.stat{padding:15px!important}.stat strong,.stat b{font-size:26px!important}.nav button,.nav a{font-size:11px!important}.ai-header{padding:14px!important}.ai-input-area{padding:10px!important}}
 
+
+/* REBIRTH FIX — navegación móvil: mostrar TODAS las secciones */
+@media (max-width: 850px) {
+  #appShell aside, .app aside { left: 6px !important; right: 6px !important; bottom: calc(6px + env(safe-area-inset-bottom)) !important; padding: 6px 4px !important; min-height: 0 !important; }
+  #appShell .nav { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important; gap: 2px !important; width: 100% !important; overflow: visible !important; }
+  #appShell .nav button { display: flex !important; flex: initial !important; width: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 54px !important; padding: 5px 1px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; white-space: normal !important; text-align: center !important; font-size: clamp(7px, 2.1vw, 9px) !important; line-height: 1.05 !important; }
+  #appShell .nav .ico { display: block !important; font-size: 17px !important; line-height: 1 !important; }
+  #appShell main { padding-bottom: 90px !important; }
+}
+@media (max-width: 360px) {
+  #appShell .nav button { font-size: 7px !important; }
+  #appShell .nav .ico { font-size: 15px !important; }
+}
 </style>
 </head>
 <body>
