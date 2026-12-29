@@ -1831,12 +1831,25 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
   }
   async function loadSocialNetwork(){
     const me=JSON.stringify(currentUser.id);
-    const [fr,inc,out]=await Promise.all([
+    const [fr,inc,out,accepted]=await Promise.all([
       api(friendsCollection+'?filter='+pbFilter('(user1 = '+me+' || user2 = '+me+')')+'&perPage=200'),
       api(requestCollection+'?filter='+pbFilter('to_user = '+me+' && status = "pending"')+'&perPage=200&sort=-created'),
-      api(requestCollection+'?filter='+pbFilter('from_user = '+me+' && status = "pending"')+'&perPage=200&sort=-created')
+      api(requestCollection+'?filter='+pbFilter('from_user = '+me+' && status = "pending"')+'&perPage=200&sort=-created'),
+      api(requestCollection+'?filter='+pbFilter('to_user = '+me+' && status = "accepted"')+'&perPage=200&sort=-created')
     ]);
     socialFriends=fr.items||[];socialIncoming=inc.items||[];socialOutgoing=out.items||[];
+    // Recupera solicitudes aceptadas cuyo registro de amistad no llegó a crearse.
+    for(const req of (accepted.items||[])){
+      const exists=socialFriends.some(f=>(f.user1===currentUser.id&&f.user2===req.from_user)||(f.user2===currentUser.id&&f.user1===req.from_user));
+      if(!exists){
+        try{
+          const created=await api(friendsCollection,{method:'POST',body:JSON.stringify({user1:currentUser.id,user2:req.from_user})});
+          socialFriends.push(created);
+        }catch(err){
+          socialStatus('Solicitud aceptada, pero no se pudo completar la amistad: '+err.message);
+        }
+      }
+    }
     const friendIds=[...new Set(socialFriends.map(f=>f.user1===currentUser.id?f.user2:f.user1).filter(Boolean))];
     const friendProfiles=await Promise.all(friendIds.map(socialProfile));
     document.getElementById('socialFriendsList').innerHTML=friendProfiles.length?friendProfiles.map(u=>socialPersonButton(u.user,u.display_name||u.username,'@'+(u.username||''),`<button class="social-remove" data-remove-friend="${esc(socialFriends.find(f=>f.user1===u.user||f.user2===u.user)?.id||'')}">Quitar</button>`)).join(''):'<div class="empty">Todavía no tienes amigos.</div>';
