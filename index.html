@@ -1703,7 +1703,20 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
   async function createRecord(type,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records',{method:'POST',body:JSON.stringify({...fields,user:currentUser.id})});await loadAll();}
   async function updateRecord(type,id,fields){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'PATCH',body:JSON.stringify(fields)});await loadAll();}
   async function deleteRecord(type,id){await api('/api/collections/'+COLLECTIONS[type]+'/records/'+id,{method:'DELETE'});await loadAll();}
-  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';refreshProfileUI();try{await loadAll();}catch(err){console.error(err);document.getElementById('appShell').style.display='';document.getElementById('authOverlay').style.display='none';alert('Sesión iniciada, pero no se pudieron cargar los datos.\n\n'+err.message);}}
+  async function syncPublicProfile(){
+    if(!currentUser?.id) return;
+    const collection='/api/collections/lifeos_public_profiles/records';
+    const filter=encodeURIComponent('user = '+JSON.stringify(currentUser.id));
+    const fields={user:currentUser.id,username:currentUser.username||'',display_name:currentUser.display_name||''};
+    const found=await api(collection+'?filter='+filter+'&perPage=1');
+    const existing=found.items?.[0];
+    if(existing){
+      await api(collection+'/'+encodeURIComponent(existing.id),{method:'PATCH',body:JSON.stringify(fields)});
+    }else{
+      await api(collection,{method:'POST',body:JSON.stringify(fields)});
+    }
+  }
+  async function startApp(){document.getElementById('authOverlay').style.display='none';document.getElementById('appShell').style.display='';document.getElementById('signedUser').textContent=currentUser.username||'Mi cuenta';refreshProfileUI();try{await loadAll();try{await syncPublicProfile();}catch(profileErr){console.warn('No se pudo sincronizar el perfil público:',profileErr);}}catch(err){console.error(err);document.getElementById('appShell').style.display='';document.getElementById('authOverlay').style.display='none';alert('Sesión iniciada, pero no se pudieron cargar los datos.\n\n'+err.message);}}
   function avatarFileUrl(user){
     if(!user||!user.avatar)return '';
     return PB_URL+'/api/files/'+encodeURIComponent(AUTH_COLLECTION)+'/'+encodeURIComponent(user.id)+'/'+encodeURIComponent(user.avatar);
@@ -1746,7 +1759,7 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
       let updated;
       if(selectedAvatarFile){const form=new FormData();form.append('username',username);form.append('display_name',display_name);form.append('bio',bio);form.append('avatar',selectedAvatarFile);updated=await api('/api/collections/'+AUTH_COLLECTION+'/records/'+currentUser.id,{method:'PATCH',body:form});}
       else{updated=await api('/api/collections/'+AUTH_COLLECTION+'/records/'+currentUser.id,{method:'PATCH',body:JSON.stringify({username,display_name,bio})});}
-      currentUser={...currentUser,...updated};localStorage.setItem('lifeos-user',JSON.stringify(currentUser));selectedAvatarFile=null;document.getElementById('profileAvatarInput').value='';refreshProfileUI();message.textContent='✓ Perfil actualizado y sincronizado.';
+      currentUser={...currentUser,...updated};localStorage.setItem('lifeos-user',JSON.stringify(currentUser));selectedAvatarFile=null;document.getElementById('profileAvatarInput').value='';refreshProfileUI();try{await syncPublicProfile();message.textContent='✓ Perfil actualizado y ficha pública sincronizada.';}catch(syncErr){message.textContent='✓ Perfil guardado, pero no se pudo actualizar la ficha pública: '+syncErr.message;}
     }catch(err){message.textContent='No se pudo guardar: '+err.message;}
     finally{button.disabled=false;}
   });
