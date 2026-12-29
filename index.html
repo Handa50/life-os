@@ -1851,8 +1851,10 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     const f=pbFilter('(from_user = '+JSON.stringify(currentUser.id)+' && to_user = '+JSON.stringify(userId)+') || (from_user = '+JSON.stringify(userId)+' && to_user = '+JSON.stringify(currentUser.id)+')');
     const existing=await api(requestCollection+'?filter='+f+'&perPage=1');
     if(existing.items?.some(x=>x.status==='pending'||x.status==='accepted')){socialStatus('Ya existe una solicitud o ya sois amigos.');return;}
-    await api(requestCollection,{method:'POST',body:JSON.stringify({from_user:currentUser.id,to_user:userId,status:'pending'})});
-    socialStatus('Solicitud de amistad enviada.');await loadSocialNetwork();
+    const created=await api(requestCollection,{method:'POST',body:JSON.stringify({from_user:currentUser.id,to_user:userId,status:'pending'})});
+    socialOutgoing=[...socialOutgoing,created];
+    socialStatus('✓ Solicitud enviada correctamente.');
+    return created;
   }
   async function acceptFriendRequest(requestId){
     const req=socialIncoming.find(x=>x.id===requestId);if(!req)return;
@@ -1878,7 +1880,27 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     box.innerHTML=items.length?items.map(m=>`<div class="social-bubble ${m.sender===currentUser.id?'mine':''}">${esc(m.content)}<time>${new Date(m.created).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</time></div>`).join(''):'<div class="empty">Aún no hay mensajes. ¡Escribe el primero!</div>';box.scrollTop=box.scrollHeight;
   }
   document.getElementById('socialSearchForm').addEventListener('submit',async e=>{e.preventDefault();const term=document.getElementById('socialSearchInput').value.trim();if(term.length<2)return;socialStatus('Buscando…');try{await searchSocialUsers(term);socialStatus('');}catch(err){socialStatus('Error al buscar: '+err.message+' Revisa List/View de lifeos_public_profiles.');}});
-  document.getElementById('socialSearchResults').addEventListener('click',async e=>{const add=e.target.closest('button[data-send-request]');if(add){e.preventDefault();e.stopPropagation();const userId=add.getAttribute('data-send-request');add.disabled=true;add.textContent='Enviando…';try{await sendFriendRequest(userId);}catch(err){socialStatus('ERROR AL AÑADIR: '+err.message);add.disabled=false;add.textContent='Reintentar';}return;}const b=e.target.closest('[data-social-user]');if(b)openSocialChat(b.dataset.socialUser);});
+  document.getElementById('socialSearchResults').addEventListener('click',async e=>{
+    const add=e.target.closest('button[data-send-request]');
+    if(add){
+      e.preventDefault();e.stopPropagation();
+      const userId=add.getAttribute('data-send-request');
+      if(add.disabled)return;
+      add.disabled=true;add.textContent='Enviando…';socialStatus('Enviando solicitud…');
+      try{
+        await sendFriendRequest(userId);
+        add.textContent='Pendiente';add.classList.remove('primary');add.classList.add('social-tag');
+        add.removeAttribute('data-send-request');
+        // Actualizar las listas en segundo plano: un fallo al refrescarlas no deshace el envío.
+        loadSocialNetwork().catch(err=>{console.warn('Solicitud enviada; no se pudo actualizar la lista:',err);socialStatus('✓ Solicitud enviada. No se pudo actualizar la lista todavía.');});
+      }catch(err){
+        socialStatus('ERROR AL AÑADIR: '+err.message);
+        add.disabled=false;add.textContent='Reintentar';
+      }
+      return;
+    }
+    const b=e.target.closest('[data-social-user]');if(b)openSocialChat(b.dataset.socialUser);
+  });
   document.getElementById('socialFriendsList').addEventListener('click',e=>{const rem=e.target.closest('[data-remove-friend]');if(rem){if(confirm('¿Eliminar esta amistad?'))api(friendsCollection+'/'+rem.dataset.removeFriend,{method:'DELETE'}).then(async()=>{socialTarget=null;document.getElementById('socialMessageInput').disabled=true;document.getElementById('socialSendButton').disabled=true;document.getElementById('socialChatMessages').innerHTML='<div class="empty">Amistad eliminada.</div>';await loadSocialNetwork();}).catch(err=>socialStatus('No se pudo eliminar: '+err.message));return;}const b=e.target.closest('[data-social-user]');if(b)openSocialChat(b.dataset.socialUser);});
   document.getElementById('socialIncomingRequests').addEventListener('click',e=>{const a=e.target.closest('[data-accept-request]');const r=e.target.closest('[data-reject-request]');if(a)acceptFriendRequest(a.dataset.acceptRequest).catch(err=>socialStatus('No se pudo aceptar: '+err.message));if(r){const req=socialIncoming.find(x=>x.id===r.dataset.rejectRequest);if(!req){socialStatus('No se encontró la solicitud. Actualiza la lista.');return;}r.disabled=true;api(requestCollection+'/'+req.id,{method:'PATCH',body:JSON.stringify({from_user:req.from_user,to_user:req.to_user,status:'rejected'})}).then(async()=>{socialStatus('Solicitud rechazada.');await loadSocialNetwork();}).catch(err=>{r.disabled=false;socialStatus('No se pudo rechazar: '+err.message);});}});
   document.getElementById('socialMessageForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('socialMessageInput');const content=input.value.trim();if(!content||!socialTarget)return;if(!socialFriends.some(f=>(f.user1===currentUser.id&&f.user2===socialTarget.id)||(f.user2===currentUser.id&&f.user1===socialTarget.id))){socialStatus('Ya no sois amigos; no se ha enviado el mensaje.');return;}const send=document.getElementById('socialSendButton');send.disabled=true;try{await api(socialCollection,{method:'POST',body:JSON.stringify({sender:currentUser.id,receiver:socialTarget.id,content,read:false})});input.value='';await renderSocialChat();socialStatus('Mensaje enviado.');}catch(err){socialStatus('No se pudo enviar: '+err.message);}finally{send.disabled=false;input.focus();}});
