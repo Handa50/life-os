@@ -1543,6 +1543,20 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
 @media(max-width:560px){.social-layout{gap:12px!important}.social-sidebar{padding:13px!important}.social-chat-card{height:68vh;min-height:420px!important}.social-chat-head{padding:13px!important;min-height:68px}.social-live{font-size:.58rem!important;padding:6px}.social-chat-messages{padding:13px!important}.social-bubble{max-width:88%}.social-compose{padding:10px!important}.social-compose button{min-width:75px;padding:12px!important}.social-sidebar #socialSearchForm{flex-wrap:wrap}.social-sidebar #socialSearchForm input{width:100%;flex-basis:100%}}
 
 
+
+/* CHAT INBOX — vista independiente estilo mensajería */
+#social .social-layout{grid-template-columns:minmax(0,1fr)!important}
+#social .social-sidebar{max-width:none!important;max-height:none!important}
+.social-chat-layout{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;margin-top:22px;min-width:0}
+.social-inbox-card{padding:16px!important;min-width:0;max-height:calc(100vh - 190px);overflow-y:auto;border:1px solid rgba(99,245,168,.22)!important;background:linear-gradient(145deg,rgba(13,22,32,.94),rgba(7,12,21,.96))!important;border-radius:20px!important}
+.social-inbox-title{font-size:.68rem;letter-spacing:.15em;color:#74e9ad;font-weight:800;margin:3px 4px 14px}
+.social-inbox-row{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:12px;border:1px solid rgba(120,156,145,.12);border-radius:14px;background:rgba(255,255,255,.025);color:#e6f4ee;cursor:pointer;margin-bottom:8px;min-width:0}
+.social-inbox-row:hover,.social-inbox-row.selected{border-color:rgba(99,245,168,.4);background:rgba(99,245,168,.08)}
+.social-inbox-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:rgba(99,245,168,.13);color:#8cf5bd;font-weight:800}
+.social-inbox-copy{display:block;min-width:0;flex:1}.social-inbox-copy strong,.social-inbox-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.social-inbox-copy small{font-size:.75rem;color:#91aaa0;margin-top:4px}.social-inbox-time{font-size:.68rem;color:#8da79b;white-space:nowrap}
+@media(max-width:900px){.social-chat-layout{grid-template-columns:1fr}.social-inbox-card{max-height:320px}.social-chat-layout .social-chat-card{height:65vh;min-height:440px!important}}
+@media(max-width:560px){.social-chat-layout{gap:12px}.social-inbox-card{padding:12px!important;max-height:260px}.social-chat-layout .social-chat-card{height:62vh;min-height:400px!important}}
+
 </style>
 </head>
 <body>
@@ -1574,7 +1588,8 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
       <button data-view="projects"><span class="ico">▣</span>Proyectos</button>
       <button data-view="ideas"><span class="ico">✧</span>Ideas</button>
       <button data-view="ai"><span class="ico">◈</span>IA personal</button>
-      <button data-view="social"><span class="ico">✉</span>Mensajes</button>
+      <button data-view="chats"><span class="ico">▤</span>Chats</button>
+      <button data-view="social"><span class="ico">♧</span>Amigos</button>
       <button data-view="profile"><span class="ico">◉</span>Mi perfil</button>
     </nav></div>
     <div class="side-bottom"><small>Tu progreso</small><b id="sideProgress">Sistema en marcha</b><div class="meter"><span></span></div></div>
@@ -1672,12 +1687,21 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
           <div class="social-caption">SOLICITUDES ENVIADAS</div><div id="socialOutgoingRequests" class="social-people"><div class="empty">No has enviado solicitudes.</div></div>
           <div class="social-caption">MIS AMIGOS</div><div id="socialFriendsList" class="social-people"><div class="empty">Todavía no tienes amigos.</div></div>
         </div>
+      </div>
+    </section>
+    <section class="view" id="chats">
+      <div class="eyebrow">MENSAJERÍA PRIVADA</div><h2>Chats</h2>
+      <p class="sub">Todas tus conversaciones en un solo lugar.</p>
+      <div class="social-chat-layout">
+        <div class="card social-inbox-card"><div class="social-inbox-title">TUS CONVERSACIONES</div><div id="socialChatsList" class="social-people"><div class="empty">Cargando conversaciones…</div></div></div>
         <div class="card social-chat-card">
-          <div class="social-chat-head"><div><strong id="socialChatName">Mensajes privados</strong><small id="socialChatHint">Selecciona a uno de tus amigos para conversar.</small></div><span class="social-live">● SOLO AMIGOS</span></div>
-          <div id="socialChatMessages" class="social-chat-messages"><div class="empty">Tus conversaciones aparecerán aquí cuando tengas amigos.</div></div>
-          <form id="socialMessageForm" class="social-compose"><input id="socialMessageInput" maxlength="2000" placeholder="Solo puedes escribir a tus amigos…" autocomplete="off" disabled required><button class="primary" id="socialSendButton" disabled>Enviar ➤</button></form>
+          <div class="social-chat-head"><div><strong id="socialChatName">Tus mensajes</strong><small id="socialChatHint">Selecciona una conversación para empezar.</small></div><span class="social-live">● SOLO AMIGOS</span></div>
+          <div id="socialChatMessages" class="social-chat-messages"><div class="empty">Elige un chat de la lista para ver los mensajes.</div></div>
+          <form id="socialMessageForm" class="social-compose"><input id="socialMessageInput" maxlength="2000" placeholder="Escribe un mensaje…" autocomplete="off" disabled required><button class="primary" id="socialSendButton" disabled>Enviar ➤</button></form>
           <p id="socialStatus" class="profile-message" role="status"></p>
         </div>
+      </div>
+    </section>
       </div>
     </section>
     <section class="view" id="profile">
@@ -1830,7 +1854,8 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
   ideas:'Tu laboratorio de ideas.',
   ai:'Tu IA personal.',
   profile:'Tu perfil.',
-  social:'Tus mensajes.'
+  social:'Gestiona tus amistades.',
+  chats:'Tus conversaciones.'
 };document.getElementById('pageTitle').textContent=titles[id]||'LIFE OS';}
   document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
   // AMIGOS Y MENSAJES PRIVADOS: solo los amigos aceptados pueden abrir chats.
@@ -1888,6 +1913,7 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     }
     const friendIds=[...new Set(socialFriends.map(f=>f.user1===currentUser.id?f.user2:f.user1).filter(Boolean))];
     const friendProfiles=await Promise.all(friendIds.map(socialProfile));
+    await renderSocialInbox(friendProfiles);
     document.getElementById('socialFriendsList').innerHTML=friendProfiles.length?friendProfiles.map(u=>socialPersonButton(u.user,u.display_name||u.username,'@'+(u.username||'')+' · Pulsa para abrir el chat',`<button class="social-remove" data-remove-friend="${esc(socialFriends.find(f=>f.user1===u.user||f.user2===u.user)?.id||'')}">Quitar</button>`)).join(''):'<div class="empty">Todavía no tienes amigos.</div>'; 
     const incomingProfiles=await Promise.all(socialIncoming.map(x=>socialProfile(x.from_user)));
     document.getElementById('socialIncomingRequests').innerHTML=socialIncoming.length?socialIncoming.map((x,i)=>socialPersonButton(x.from_user,incomingProfiles[i].display_name||incomingProfiles[i].username,'@'+(incomingProfiles[i].username||''),`<button class="primary social-action" data-accept-request="${esc(x.id)}">Aceptar</button> <button class="social-remove" data-reject-request="${esc(x.id)}">Rechazar</button>`)).join(''):'<div class="empty">No tienes solicitudes.</div>';
@@ -1912,11 +1938,22 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     catch(err){socialStatus('Solicitud aceptada, pero PocketBase no permite crear la amistad todavía. Revisa la regla Create de lifeos_friends. Detalle: '+err.message);return;}
     socialStatus('¡Ahora sois amigos! Ya podéis hablar.');await loadSocialNetwork();
   }
+  async function renderSocialInbox(profiles=null){
+    const host=document.getElementById('socialChatsList');if(!host)return;
+    const ids=[...new Set(socialFriends.map(f=>f.user1===currentUser.id?f.user2:f.user1).filter(Boolean))];
+    if(!ids.length){host.innerHTML='<div class="empty">Aún no tienes conversaciones. Añade amigos para empezar a hablar.</div>';return;}
+    const people=profiles||await Promise.all(ids.map(socialProfile));
+    let messages=[];
+    try{const me=JSON.stringify(currentUser.id);const filter=pbFilter('(sender = '+me+' || receiver = '+me+')');const r=await api(socialCollection+'?filter='+filter+'&perPage=500&sort=-created');messages=r.items||[];}catch(err){console.warn('No se pudieron cargar las vistas previas:',err);}
+    const rows=people.map(person=>{const uid=relationId(person.user);const last=messages.find(m=>(relationId(m.sender)===uid&&relationId(m.receiver)===currentUser.id)||(relationId(m.receiver)===uid&&relationId(m.sender)===currentUser.id));const preview=last?(relationId(last.sender)===currentUser.id?'Tú: ':'')+last.content:'Pulsa para iniciar una conversación';return {person,uid,last,preview};}).sort((a,b)=>new Date(b.last?.created||0)-new Date(a.last?.created||0));
+    host.innerHTML=rows.map(({person,uid,preview,last})=>`<button type="button" class="social-inbox-row ${socialTarget?.id===uid?'selected':''}" data-chat-user="${esc(uid)}"><span class="social-inbox-avatar">${esc((person.display_name||person.username||'U').slice(0,1).toUpperCase())}</span><span class="social-inbox-copy"><strong>${esc(person.display_name||person.username||'Usuario')}</strong><small>${esc(preview.length>62?preview.slice(0,59)+'…':preview)}</small></span><span class="social-inbox-time">${last?new Date(last.created).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'}):''}</span></button>`).join('');
+  }
+  document.getElementById('socialChatsList').addEventListener('click',e=>{const b=e.target.closest('[data-chat-user]');if(b)openSocialChat(b.dataset.chatUser);});
   async function openSocialChat(userId){
     userId=relationId(userId);
     const friendship=socialFriends.find(f=>(relationId(f.user1)===currentUser.id&&relationId(f.user2)===userId)||(relationId(f.user2)===currentUser.id&&relationId(f.user1)===userId));
     if(!friendship){socialStatus('Solo puedes escribir a tus amigos. Envía una solicitud y espera a que la acepten.');return;}
-    try{const profile=await socialProfile(userId);socialTarget={id:userId,label:profile.display_name||profile.username||'Amigo'};
+    try{const profile=await socialProfile(userId);socialTarget={id:userId,label:profile.display_name||profile.username||'Amigo'};showView('chats');document.querySelectorAll('[data-chat-user]').forEach(b=>b.classList.toggle('selected',relationId(b.dataset.chatUser)===userId));
       document.getElementById('socialChatName').textContent=socialTarget.label;
       document.getElementById('socialChatHint').textContent='@'+(profile.username||'')+' · Amigo';
       document.getElementById('socialMessageInput').disabled=false;document.getElementById('socialSendButton').disabled=false;
@@ -1929,6 +1966,7 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     const filter=pbFilter('(sender = '+JSON.stringify(currentUser.id)+' && receiver = '+JSON.stringify(socialTarget.id)+') || (sender = '+JSON.stringify(socialTarget.id)+' && receiver = '+JSON.stringify(currentUser.id)+')');
     const r=await api(socialCollection+'?filter='+filter+'&perPage=200&sort=created');const box=document.getElementById('socialChatMessages');const items=r.items||[];
     box.innerHTML=items.length?items.map(m=>`<div class="social-bubble ${m.sender===currentUser.id?'mine':''}">${esc(m.content)}<time>${new Date(m.created).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</time></div>`).join(''):'<div class="empty">Aún no hay mensajes. ¡Escribe el primero!</div>';box.scrollTop=box.scrollHeight;
+    renderSocialInbox().catch(err=>console.warn('No se pudo actualizar la lista de chats:',err));
   }
   document.getElementById('socialSearchForm').addEventListener('submit',async e=>{e.preventDefault();const term=document.getElementById('socialSearchInput').value.trim();if(term.length<2)return;socialStatus('Buscando…');try{await searchSocialUsers(term);socialStatus('');}catch(err){socialStatus('Error al buscar: '+err.message+' Revisa List/View de lifeos_public_profiles.');}});
   document.getElementById('socialSearchResults').addEventListener('click',async e=>{
@@ -1955,7 +1993,7 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
   document.getElementById('socialFriendsList').addEventListener('click',e=>{const rem=e.target.closest('[data-remove-friend]');if(rem){if(confirm('¿Eliminar esta amistad?'))api(friendsCollection+'/'+rem.dataset.removeFriend,{method:'DELETE'}).then(async()=>{socialTarget=null;document.getElementById('socialMessageInput').disabled=true;document.getElementById('socialSendButton').disabled=true;document.getElementById('socialChatMessages').innerHTML='<div class="empty">Amistad eliminada.</div>';await loadSocialNetwork();}).catch(err=>socialStatus('No se pudo eliminar: '+err.message));return;}const b=e.target.closest('[data-social-user]');if(b)openSocialChat(b.dataset.socialUser);});
   document.getElementById('socialIncomingRequests').addEventListener('click',e=>{const a=e.target.closest('[data-accept-request]');const r=e.target.closest('[data-reject-request]');if(a)acceptFriendRequest(a.dataset.acceptRequest).catch(err=>socialStatus('No se pudo aceptar: '+err.message));if(r){const req=socialIncoming.find(x=>x.id===r.dataset.rejectRequest);if(!req){socialStatus('No se encontró la solicitud. Actualiza la lista.');return;}r.disabled=true;api(requestCollection+'/'+req.id,{method:'PATCH',body:JSON.stringify({from_user:req.from_user,to_user:req.to_user,status:'rejected'})}).then(async()=>{socialStatus('Solicitud rechazada.');await loadSocialNetwork();}).catch(err=>{r.disabled=false;socialStatus('No se pudo rechazar: '+err.message);});}});
   document.getElementById('socialMessageForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('socialMessageInput');const content=input.value.trim();if(!content||!socialTarget)return;if(!socialFriends.some(f=>(f.user1===currentUser.id&&f.user2===socialTarget.id)||(f.user2===currentUser.id&&f.user1===socialTarget.id))){socialStatus('Ya no sois amigos; no se ha enviado el mensaje.');return;}const send=document.getElementById('socialSendButton');send.disabled=true;try{await api(socialCollection,{method:'POST',body:JSON.stringify({sender:currentUser.id,receiver:socialTarget.id,content,read:false})});input.value='';await renderSocialChat();socialStatus('Mensaje enviado.');}catch(err){socialStatus('No se pudo enviar: '+err.message);}finally{send.disabled=false;input.focus();}});
-  document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view="social"]');if(b){loadSocialNetwork().catch(err=>socialStatus('No se pudo cargar la red de amigos: '+err.message));}});
+  document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view="social"]');if(b){loadSocialNetwork().catch(err=>socialStatus('No se pudo cargar la red de amigos: '+err.message));}if(e.target.closest('button[data-view="chats"]')){loadSocialNetwork().catch(err=>socialStatus('No se pudieron cargar los chats: '+err.message));}});
   // ACTUALIZACIÓN AUTOMÁTICA: consulta mensajes nuevos cada 5 segundos sin recargar la página.
   let socialPollBusy=false;
   setInterval(async()=>{
@@ -1965,7 +2003,7 @@ main{min-width:0!important;padding:8px 12px!important}.top{border-bottom:1px sol
     try{if(socialTarget)await renderSocialChat();}
     catch(err){console.warn('No se pudieron actualizar los mensajes:',err);}
     finally{socialPollBusy=false;}
-  },3000);
+  },5000);
 
   document.getElementById('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
   document.getElementById('missionForm').addEventListener('submit',async e=>{
